@@ -1,0 +1,26 @@
+---
+import { technologies } from '../data/profile.js';
+---
+
+<section id="tecnologias" class="reveal border-t border-slate-200 bg-slate-50 py-20 dark:border-slate-800 dark:bg-slate-950" aria-labelledby="tecnologias-titulo">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 id="tecnologias-titulo" class="mb-4 break-words text-3xl font-bold text-slate-900 dark:text-slate-100">Tecnologías</h2>
+    <p class="mb-10 max-w-3xl break-words text-slate-600 dark:text-slate-400">
+      Lenguajes, frameworks y herramientas que uso en mis proyectos. Los agrupo por tipo, sin niveles ni porcentajes.
+    </p>
+
+    {Object.entries(technologies).map(([category, items]) => (
+      <div class="mb-10">
+        <h3 class="mb-4 break-words text-xl font-semibold text-slate-800 dark:text-slate-200">{category}</h3>
+        <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {items.map(tech => (
+            <li class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+              <span class="h-2 w-2 rounded-full bg-teal-600 dark:bg-teal-400" aria-hidden="true"></span>
+              <span class="break-words text-sm font-medium text-slate-700 dark:text-slate-300">{tech}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

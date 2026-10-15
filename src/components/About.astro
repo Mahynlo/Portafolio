@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile.js';
+---
+
+<section id="sobre-mi" class="reveal border-t border-slate-200 bg-slate-50 py-20 dark:border-slate-800 dark:bg-slate-950" aria-labelledby="sobre-mi-titulo">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 id="sobre-mi-titulo" class="mb-6 text-3xl font-bold text-slate-900 dark:text-slate-100">Sobre mí</h2>
+    <div class="max-w-3xl text-slate-600 dark:text-slate-400">
+      <p class="mb-4 break-words leading-relaxed">
+        Soy {profile.name}, egresado de Ciencias de la Computación en {profile.location}. Me enfoco en
+        convertir procesos manuales y repetitivos en software útil, con especial atención a la claridad del
+        código, la experiencia del usuario y la mantenibilidad a largo plazo.
+      </p>
+      <p class="break-words leading-relaxed">
+        He trabajado desde aplicaciones de escritorio con Electron y Python hasta APIs con Node.js y
+        plataformas web con Next.js. Me interesa resolver problemas concretos y documentar lo suficiente
+        para que cualquier proyecto pueda seguir creciendo.
+      </p>
+    </div>
+  </div>
+</section>

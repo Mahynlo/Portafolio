@@ -1,46 +1,69 @@
-# Astro Starter Kit: Basics
+# Portafolio de Malcom Navarro
 
-```sh
-npm create astro@latest -- --template basics
-```
+Portafolio personal estático construido con **Astro 7**, **Tailwind CSS 4** y JavaScript nativo. Presenta los proyectos reales desarrollados durante mi carrera como egresado de Ciencias de la Computación.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Tecnologías principales
 
-## 🚀 Project Structure
+- Astro 7 con generación estática (`output: 'static'`)
+- Tailwind CSS 4 mediante el plugin oficial de Vite
+- JavaScript nativo para menú móvil, filtros de proyectos y tema claro/oscuro
+- Sin frameworks de UI como React, Vue o Svelte
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura del proyecto
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+  data/
+    profile.js      # Datos personales y tecnologías
+    projects.js     # Proyectos destacados
+  components/       # Componentes Astro reutilizables
+  layouts/          # Layout principal con SEO
+  pages/            # Página principal
+  styles/           # Estilos globales y Tailwind
+public/
+  images/projects/  # Capturas de los proyectos
+  js/main.js        # Scripts nativos
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Cómo agregar o modificar un proyecto
 
-## 🧞 Commands
+1. Edita `src/data/projects.js` y añade o actualiza el objeto del proyecto.
+2. Coloca la captura en `public/images/projects/`.
+3. Si no hay captura, usa `placeholder.svg`.
+4. Para el despliegue, asegúrate de que el `base` en `astro.config.mjs` coincida con el nombre del repositorio.
 
-All commands are run from the root of the project, from a terminal:
+## Comandos
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```bash
+# Instalar dependencias
+npm install
 
-## 👀 Want to learn more?
+# Servidor de desarrollo
+npm run dev
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+# Generar el sitio estático
+npm run build
+
+# Previsualizar la versión de producción
+npm run preview
+```
+
+## Despliegue en GitHub Pages
+
+El proyecto está configurado para usar `base: '/portafolio'`. Si el repositorio final tiene otro nombre, actualiza `base` en `astro.config.mjs`.
+
+```js
+export default defineConfig({
+  output: 'static',
+  site: 'https://mahynlo.github.io',
+  base: '/portafolio', // cambiar si el repo tiene otro nombre
+  vite: { plugins: [tailwindcss()] }
+});
+```
+
+Después de compilar con `npm run build`, sube la carpeta `dist/` a la rama `gh-pages` o usa una GitHub Action para desplegar automáticamente.
+
+## Prerrequisitos
+
+- Node.js >= 22.12.0
+- npm (incluido con Node.js)
