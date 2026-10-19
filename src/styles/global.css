@@ -4,6 +4,17 @@
 
 html {
   scroll-behavior: smooth;
+  /* Evita que el header fijo (h-16) tape los títulos al navegar por anclas. */
+  scroll-padding-top: 5rem;
+}
+
+/* Fila de filtros desplazable en móvil sin barra visible. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 body {

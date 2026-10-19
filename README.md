@@ -25,12 +25,24 @@ public/
   js/main.js        # Scripts nativos
 ```
 
-## Cómo agregar o modificar un proyecto
+## Cómo editar el contenido
 
-1. Edita `src/data/projects.js` y añade o actualiza el objeto del proyecto.
-2. Coloca la captura en `public/images/projects/`.
-3. Si no hay captura, usa `placeholder.svg`.
-4. Para el despliegue, asegúrate de que el `base` en `astro.config.mjs` coincida con el nombre del repositorio.
+Todo el contenido vive en `src/data/`; los componentes no necesitan tocarse.
+
+| Quiero…                              | Dónde                                                                 |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| Añadir / quitar un proyecto          | `src/data/projects.js` (hay una plantilla comentada al inicio)         |
+| Ocultar un proyecto sin borrarlo     | `hidden: true` en el proyecto                                          |
+| Mostrar un proyecto primero          | `featured: true` en el proyecto                                        |
+| Cambiar textos de "Sobre mí"         | `profile.about` y `profile.highlights` en `src/data/profile.js`        |
+| Añadir / quitar una red de contacto  | `socials` en `src/data/profile.js` (se refleja en Hero, Contacto y Footer) |
+| Añadir / quitar tecnologías          | `technologies` en `src/data/profile.js`                                |
+| Reordenar o quitar secciones         | arreglo `sections` en `src/pages/index.astro` (el menú se actualiza solo) |
+
+- Las capturas van en `public/images/projects/`. Si un proyecto no tiene `image`, se usa `placeholder.svg`.
+- Las categorías del filtro se generan a partir de los proyectos.
+- Para un ícono nuevo de red social, añádelo en `src/components/Icon.astro`.
+- Para el despliegue, asegúrate de que el `base` en `astro.config.mjs` coincida con el nombre del repositorio.
 
 ## Comandos
 

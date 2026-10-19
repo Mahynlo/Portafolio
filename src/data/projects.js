@@ -1,6 +1,27 @@
+/*
+ * Lista de proyectos. Para AÑADIR uno, copia esta plantilla al arreglo:
+ *
+ *   {
+ *     id: 'mi-proyecto',              // único, en minúsculas
+ *     title: 'Mi proyecto',
+ *     category: 'Web',                // las categorías del filtro se generan solas
+ *     description: 'Resumen de una línea.',
+ *     problem: '...',                 // opcional (se muestra en "Ver más")
+ *     contribution: '...',            // opcional
+ *     technologies: ['React', 'Node.js'],
+ *     image: 'mi-proyecto.png',       // opcional: archivo en public/images/projects/
+ *     github: 'https://github.com/...', // opcional
+ *     demo: 'https://...',            // opcional
+ *     featured: true,                 // opcional: aparece primero con etiqueta "Destacado"
+ *     hidden: true                    // opcional: lo oculta sin borrarlo
+ *   }
+ *
+ * Para QUITAR uno, bórralo o márcalo con `hidden: true`.
+ */
 export const projects = [
   {
     id: 'agua-vp',
+    featured: true,
     title: 'AGUA-VP',
     category: 'Escritorio',
     description: 'Aplicación de escritorio para administrar comités de agua potable, desde clientes hasta recibos y reportes.',
@@ -37,6 +58,7 @@ export const projects = [
   },
   {
     id: 'pdf-manager',
+    featured: true,
     title: 'PDF Manager',
     category: 'Escritorio',
     description: 'Aplicación de escritorio para visualizar, proteger, editar y manipular archivos PDF de forma sencilla.',
@@ -50,6 +72,7 @@ export const projects = [
   },
   {
     id: 'lcchub',
+    featured: true,
     title: 'LCC Hub',
     category: 'Web',
     description: 'Portal web para la comunidad LCC de la Universidad de Sonora.',
@@ -71,7 +94,6 @@ export const projects = [
     contribution:
       'Creé un motor de navegación offline: preparación de grafos en Python, motor C++17 con KD-Tree y A*, y wrapper TypeScript/npm para integrarlo en Electron/Node.js.',
     technologies: ['C++17', 'Python', 'TypeScript', 'OSMnx', 'uv', 'Electron', 'Node.js'],
-    image: 'placeholder.svg',
     github: 'https://github.com/Mahynlo/RutaCraftOSM'
   },
   {
@@ -83,8 +105,7 @@ export const projects = [
       'Interpretar salidas técnicas de seguridad y ejecutar herramientas sensibles de forma segura consume tiempo y requiere precaución.',
     contribution:
       'Participé en un agente CLI basado en CAI que integra Nmap, Scapy, WHOIS, DNS y análisis de logs; pide confirmación, explica resultados y guarda sesiones.',
-    technologies: ['Python', 'CAI framework', 'Nmap', 'Scapy', 'uv'],
-    image: 'placeholder.svg',
+    technologies: ['Python', 'Linux', 'Nmap', 'Scapy', 'uv'],
     github: 'https://github.com/El-du-ia/Proyecto-topicos-ia'
   },
   {

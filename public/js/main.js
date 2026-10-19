@@ -6,20 +6,30 @@
   const mobileMenu = document.getElementById('mobile-menu');
 
   if (menuToggle && mobileMenu) {
+    const setMenuOpen = (open) => {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+
     menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+      setMenuOpen(mobileMenu.classList.contains('hidden'));
     });
 
-    // Cerrar menú al hacer clic en un enlace
+    // Cerrar menú al hacer clic en un enlace, con Escape o al pasar a escritorio
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menú');
-      });
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) setMenuOpen(false);
     });
   }
 
@@ -31,8 +41,7 @@
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
 
-      filterBtns.forEach(b => b.dataset.active = 'false');
-      btn.dataset.active = 'true';
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
 
       projectCards.forEach(card => {
         const category = card.dataset.category;
@@ -47,7 +56,11 @@
 
   function applyTheme(theme) {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {
+      // Sin almacenamiento disponible: el tema se aplica solo en esta visita.
+    }
   }
 
   if (themeToggle) {
@@ -71,7 +84,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
     revealElements.forEach(el => revealObserver.observe(el));
   }

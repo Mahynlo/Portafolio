@@ -1,34 +1,61 @@
 ---
 import { projects } from '../data/projects.js';
 import ProjectCard from './ProjectCard.astro';
+import Section from './Section.astro';
 
-const categories = ['Todos', ...new Set(projects.map(p => p.category))];
+interface Props {
+  id: string;
+  title: string;
+  variant?: 'plain' | 'band';
+}
+
+const { id, title, variant } = Astro.props;
+
+// Se ocultan los proyectos con `hidden: true`; los `featured: true` van primero.
+const visibleProjects = projects
+  .filter(p => !p.hidden)
+  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+
+const counts = visibleProjects.reduce((acc, p) => {
+  acc[p.category] = (acc[p.category] || 0) + 1;
+  return acc;
+}, {});
+
+const categories = [
+  { value: 'all', label: 'Todos', count: visibleProjects.length },
+  ...Object.entries(counts).map(([value, count]) => ({ value, label: value, count }))
+];
 ---
 
-<section id="proyectos" class="reveal mx-auto max-w-6xl px-4 sm:px-6 py-20" aria-labelledby="proyectos-titulo">
-  <div class="mb-10">
-    <h2 id="proyectos-titulo" class="mb-4 break-words text-2xl font-bold text-slate-900 sm:text-3xl dark:text-slate-100">Proyectos</h2>
-    <p class="max-w-3xl break-words text-sm text-slate-600 sm:text-base dark:text-slate-400">
-      Proyectos reales que muestran cómo abordo problemas concretos. Filtra por categoría para explorar.
-    </p>
-  </div>
+<Section
+  id={id}
+  title={title}
+  variant={variant}
+  intro="Proyectos reales que muestran cómo abordo problemas concretos. Filtra por categoría para explorar."
+>
+  {categories.length > 2 && (
+    <div
+      class="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      role="group"
+      aria-label="Filtrar proyectos por categoría"
+    >
+      {categories.map(category => (
+        <button
+          type="button"
+          class="filter-btn inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-emerald-600 hover:text-emerald-700 aria-pressed:border-emerald-600 aria-pressed:bg-emerald-600 aria-pressed:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400 dark:aria-pressed:border-emerald-500 dark:aria-pressed:bg-emerald-500 dark:aria-pressed:text-slate-950"
+          data-filter={category.value}
+          aria-pressed={category.value === 'all' ? 'true' : 'false'}
+        >
+          {category.label}
+          <span class="rounded-full bg-slate-900/10 px-1.5 text-xs dark:bg-white/10">{category.count}</span>
+        </button>
+      ))}
+    </div>
+  )}
 
-  <div class="mb-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Filtrar proyectos por categoría">
-    {categories.map(category => (
-      <button
-        type="button"
-        class="filter-btn w-full rounded-lg border border-slate-300 px-3 py-2.5 text-xs font-medium text-slate-700 hover:border-emerald-600 hover:text-emerald-700 data-[active=true]:bg-emerald-600 data-[active=true]:text-white data-[active=true]:border-emerald-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400 sm:w-auto sm:px-4 sm:py-2 sm:text-sm"
-        data-filter={category === 'Todos' ? 'all' : category}
-        data-active={category === 'Todos' ? 'true' : 'false'}
-      >
-        {category}
-      </button>
-    ))}
-  </div>
-
-  <div class="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3" id="projects-grid">
-    {projects.map(project => (
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="projects-grid" aria-live="polite">
+    {visibleProjects.map(project => (
       <ProjectCard project={project} />
     ))}
   </div>
-</section>
+</Section>

@@ -1,5 +1,6 @@
 ---
-import { profile } from '../data/profile.js';
+import { withBase } from '../utils/url.js';
+import Icon from './Icon.astro';
 
 export interface Props {
   project: {
@@ -7,82 +8,101 @@ export interface Props {
     title: string;
     category: string;
     description: string;
-    problem: string;
-    contribution: string;
+    problem?: string;
+    contribution?: string;
     technologies: string[];
-    image: string;
-    github: string | null;
+    image?: string;
+    github?: string | null;
+    demo?: string | null;
+    featured?: boolean;
   };
 }
 
 const { project } = Astro.props;
-const rawBase = import.meta.env.BASE_URL;
-const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const imageSrc = withBase(`images/projects/${project.image || 'placeholder.svg'}`);
+const hasDetails = Boolean(project.problem || project.contribution);
 ---
 
 <article
-  class="project-card group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+  class="project-card group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
   data-category={project.category}
 >
-  <div class="relative aspect-[4/3] overflow-hidden bg-slate-100 sm:aspect-[16/9] dark:bg-slate-800">
+  <div class="relative aspect-video overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800">
     <img
-      src={`${base}images/projects/${project.image}`}
+      src={imageSrc}
       alt={`Captura del proyecto ${project.title}`}
-      class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+      class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
       loading="lazy"
       decoding="async"
       width="1200"
-      height="630"
+      height="675"
     />
+    <span class="absolute top-3 left-3 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur">
+      {project.category}
+    </span>
+    {project.featured && (
+      <span class="absolute top-3 right-3 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-medium text-white">Destacado</span>
+    )}
   </div>
 
-  <div class="flex flex-1 flex-col p-4 sm:p-6">
-    <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <h3 class="break-words text-lg font-semibold text-slate-900 sm:text-xl dark:text-slate-100">{project.title}</h3>
-      <span class="self-start rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-        {project.category}
-      </span>
-    </div>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <h3 class="mb-2 break-words text-lg font-semibold text-slate-900 sm:text-xl dark:text-slate-100">{project.title}</h3>
 
     <p class="mb-4 break-words text-sm leading-relaxed text-slate-600 dark:text-slate-400">
       {project.description}
     </p>
 
-    <details class="mb-4">
-      <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-emerald-700 hover:border-emerald-600 hover:text-emerald-800 dark:border-slate-700 dark:text-emerald-400 dark:hover:border-emerald-400 dark:hover:text-emerald-300">
-        Ver más información
-      </summary>
-      <div class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-        <p class="mb-2 break-words"><strong class="text-slate-900 dark:text-slate-100">Problema:</strong> {project.problem}</p>
-        <p class="break-words"><strong class="text-slate-900 dark:text-slate-100">Aporte:</strong> {project.contribution}</p>
-      </div>
-    </details>
+    {hasDetails && (
+      <details class="group/details mb-4">
+        <summary class="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 [&::-webkit-details-marker]:hidden">
+          <span class="transition group-open/details:rotate-90" aria-hidden="true">▸</span>
+          <span class="group-open/details:hidden">Ver más información</span>
+          <span class="hidden group-open/details:inline">Ver menos</span>
+        </summary>
+        <div class="mt-3 space-y-2 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-600 dark:bg-slate-950 dark:text-slate-400">
+          {project.problem && (
+            <p class="break-words"><strong class="text-slate-900 dark:text-slate-100">Problema:</strong> {project.problem}</p>
+          )}
+          {project.contribution && (
+            <p class="break-words"><strong class="text-slate-900 dark:text-slate-100">Aporte:</strong> {project.contribution}</p>
+          )}
+        </div>
+      </details>
+    )}
 
-    <div class="mb-6 flex flex-wrap gap-2">
+    <ul class="mb-5 flex flex-wrap gap-1.5" aria-label="Tecnologías usadas">
       {project.technologies.map(tech => (
-        <span class="rounded bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 break-words dark:bg-emerald-900/30 dark:text-emerald-300">
+        <li class="rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
           {tech}
-        </span>
+        </li>
       ))}
-    </div>
+    </ul>
 
-    <div class="mt-auto">
-      {project.github ? (
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+      {project.github && (
         <a
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex w-full items-center justify-center gap-2 text-sm font-medium text-emerald-700 hover:underline sm:w-auto dark:text-emerald-400"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400"
         >
-          Ver en GitHub
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
+          <Icon name="github" size={16} />
+          Código
         </a>
-      ) : (
-        <span class="text-sm text-slate-500 dark:text-slate-500">Repositorio próximamente</span>
+      )}
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400"
+        >
+          <Icon name="external" size={16} />
+          Demo
+        </a>
+      )}
+      {!project.github && !project.demo && (
+        <span class="text-sm text-slate-500">Repositorio próximamente</span>
       )}
     </div>
   </div>
