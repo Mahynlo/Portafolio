@@ -62,18 +62,20 @@ npm run preview
 
 ## Despliegue en GitHub Pages
 
-El proyecto está configurado para usar `base: '/portafolio'`. Si el repositorio final tiene otro nombre, actualiza `base` en `astro.config.mjs`.
+El despliegue es automático con el workflow `.github/workflows/deploy.yml`: cada `push` a `main` compila y publica el sitio (también se puede lanzar a mano desde la pestaña **Actions**).
 
-```js
-export default defineConfig({
-  output: 'static',
-  site: 'https://mahynlo.github.io',
-  base: '/portafolio', // cambiar si el repo tiene otro nombre
-  vite: { plugins: [tailwindcss()] }
-});
+Configuración única en GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+La ruta base no está fija en el código:
+
+- En local (`npm run dev`) el sitio se sirve en `http://localhost:4321/`.
+- En GitHub Pages, el workflow toma la URL y la ruta del repositorio (p. ej. `https://mahynlo.github.io/Portafolio/`) y las pasa a Astro con las variables `SITE_URL` y `BASE_PATH`. Si renombras el repositorio no hay que cambiar nada.
+
+Para probar localmente la versión con ruta base:
+
+```bash
+BASE_PATH=/Portafolio npm run build && npm run preview
 ```
-
-Después de compilar con `npm run build`, sube la carpeta `dist/` a la rama `gh-pages` o usa una GitHub Action para desplegar automáticamente.
 
 ## Prerrequisitos
 
