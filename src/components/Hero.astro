@@ -1,6 +1,5 @@
 ---
 import { profile, socials } from '../data/profile.js';
-import { projects } from '../data/projects.js';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -9,17 +8,8 @@ interface Props {
 
 const { hasContact = true } = Astro.props;
 
-const fileCount = projects.filter(p => !p.hidden).length;
-const year = new Date().getFullYear();
-
 // Enlaces externos como botones (el correo queda en Contacto).
 const heroSocials = socials.filter(s => !s.href.startsWith('mailto:'));
-
-const bootLines = [
-  `SISTEMA v${year}.1 ..... OK`,
-  'CREDENCIALES ...... OK',
-  `EXPEDIENTES ....... ${String(fileCount).padStart(3, '0')}`
-];
 ---
 
 <aside
@@ -28,17 +18,7 @@ const bootLines = [
   aria-label="Ficha del sujeto"
 >
   <div class="pixel-box p-5 sm:p-6">
-    <div class="mb-5 text-base text-dim sm:text-lg lg:text-base" aria-hidden="true">
-      {bootLines.map((line, i) => (
-        <p class="boot-line truncate" style={`--i: ${i}`}>&gt; {line}</p>
-      ))}
-      <p class="boot-line" style={`--i: ${bootLines.length}`}>&gt; ACCESO CONCEDIDO<span class="blink">█</span></p>
-    </div>
-
-    <div class="mb-2 flex items-center justify-between gap-3">
-      <p class="font-pixel text-[10px] text-amber">SUJETO:</p>
-      <span class="stamp" aria-hidden="true">Clasificado</span>
-    </div>
+    <p class="font-pixel mb-2 text-[10px] text-amber">SUJETO:</p>
     <h1 class="font-pixel mb-5 text-2xl break-words text-glow uppercase sm:text-3xl lg:text-xl">
       {profile.name}
     </h1>

@@ -3,14 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
+import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile.js';
 
-// Orden de la columna derecha y del menú. Para quitar una sección, borra (o comenta) su línea;
-// para reordenar, mueve la línea. El menú de navegación se genera a partir de esta lista.
+// Pestañas de la columna derecha (y del menú superior). La primera es la que se ve al entrar.
+// Para quitar una, borra (o comenta) su línea; para reordenarlas, mueve la línea.
 const sections = [
   { id: 'proyectos', label: 'Expedientes', component: Projects },
+  // Sin acento a propósito: la fuente pixel no tiene mayúsculas acentuadas.
+  { id: 'acerca', label: 'Acerca de mi', component: About },
   { id: 'contacto', label: 'Contacto', component: Contact }
 ];
 
@@ -19,10 +22,17 @@ const navLinks = sections.map(({ id, label }) => ({ href: `#${id}`, label }));
 
 <Layout title={profile.meta.title} description={profile.meta.description} lang={profile.meta.lang}>
   <Header links={navLinks} />
-  <!-- Ficha a la izquierda (fija en pantallas grandes) y expedientes a la derecha. -->
+  <!-- Ficha a la izquierda (fija en pantallas grandes) y pestañas a la derecha. -->
   <main id="contenido" class="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-10">
     <Hero hasContact={sections.some(s => s.id === 'contacto')} />
-    <div class="min-w-0">
+    <div class="min-w-0 pt-10 sm:pt-14">
+      <nav id="tabs" class="flex flex-wrap gap-2 border-b-2 border-line pb-3" aria-label="Secciones">
+        {navLinks.map(link => (
+          <a href={link.href} class="nav-link font-pixel border-2 border-line px-3 py-2 text-[10px] text-dim uppercase hover:border-glow hover:text-glow sm:text-xs">
+            [{link.label}]
+          </a>
+        ))}
+      </nav>
       {sections.map(({ id, label, component: Component }) => (
         <Component id={id} title={label} />
       ))}

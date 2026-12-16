@@ -93,62 +93,46 @@
     }
   });
 
-  // Revelar secciones al hacer scroll
-  const revealElements = document.querySelectorAll('.reveal');
+  // Pestañas de la columna derecha (Expedientes / Contacto).
+  // Cualquier enlace a "#id" de un panel cambia de pestaña en lugar de saltar.
+  const panels = Array.from(document.querySelectorAll('[data-panel]'));
+  const navLinks = document.querySelectorAll('a.nav-link');
+  const tabsBar = document.getElementById('tabs');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealElements.forEach(el => el.classList.add('is-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  function showTab(id, scroll) {
+    if (!panels.length) return;
+    if (!panels.some(p => p.id === id)) id = panels[0].id;
 
-    revealElements.forEach(el => revealObserver.observe(el));
-  }
-
-  // Resaltar el enlace del menú según la sección visible
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('a.nav-link');
-
-  function updateActiveOnScroll() {
-    const header = document.querySelector('header');
-    const offset = (header ? header.getBoundingClientRect().height : 0) + 48;
-    let currentId = '';
-
-    sections.forEach(section => {
-      if (section.getBoundingClientRect().top <= offset) currentId = section.id;
-    });
-
-    // Al llegar al final de la página, marca la última sección.
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && sections.length) {
-      currentId = sections[sections.length - 1].id;
-    }
-
+    panels.forEach(p => { p.hidden = p.id !== id; });
     navLinks.forEach(link => {
-      const isActive = link.getAttribute('href') === `#${currentId}`;
+      const isActive = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('active', isActive);
-      if (isActive) link.setAttribute('aria-current', 'location');
+      if (isActive) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+
+    // Si las pestañas no están a la vista (p. ej. en móvil), desplaza hasta ellas.
+    if (scroll && tabsBar) {
+      const header = document.querySelector('header');
+      const top = tabsBar.getBoundingClientRect().top;
+      const minTop = header ? header.getBoundingClientRect().height : 0;
+      if (top < minTop || top > window.innerHeight * 0.6) {
+        tabsBar.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
   }
 
-  if (sections.length && navLinks.length) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateActiveOnScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-    updateActiveOnScroll();
-  }
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    if (!panels.some(p => p.id === id)) return;
+    e.preventDefault();
+    history.replaceState(null, '', `#${id}`);
+    showTab(id, true);
+  });
+
+  window.addEventListener('hashchange', () => showTab(location.hash.slice(1), true));
+  showTab(location.hash.slice(1), false);
 })();

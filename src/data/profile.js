@@ -6,6 +6,10 @@ export const profile = {
   email: 'tu-correo@ejemplo.com',
   github: 'https://github.com/Mahynlo',
   linkedin: 'https://www.linkedin.com/in/malcom-navarro-614734232/',
+  // Pestaña "Acerca de mí". Cada elemento es un párrafo; mantenlo breve.
+  about: [
+    'Egresado de Ciencias de la Computación especializado en ingeniería de software: aplicaciones de escritorio robustas, APIs distribuidas y plataformas web de alto rendimiento. Enfoque riguroso en optimización algorítmica, arquitectura offline-first y código mantenible.'
+  ],
   meta: {
     title: 'Malcom Navarro | Portafolio de Ingeniería de Software',
     description:

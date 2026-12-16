@@ -1,22 +1,15 @@
 ---
-// Envoltorio común de secciones: mismo espaciado y estilo de título en todo el sitio.
-// El ancho lo da la columna de la página (src/pages/index.astro).
+// Panel de una pestaña de la columna derecha. Sin JavaScript se muestran todos los paneles
+// uno tras otro; con JavaScript solo el de la pestaña activa (ver public/js/main.js).
 interface Props {
   id: string;
   title: string;
-  intro?: string;
 }
 
-const { id, title, intro } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
-<section id={id} class="reveal py-10 sm:py-14" aria-labelledby={`${id}-titulo`}>
-  <header class="mb-6 border-b-2 border-dashed border-line pb-4">
-    <h2 id={`${id}-titulo`} class="font-pixel flex items-center gap-3 text-sm break-words text-glow uppercase sm:text-lg">
-      <span class="text-amber" aria-hidden="true">■</span>
-      {title}
-    </h2>
-    {intro && <p class="mt-2 text-lg text-dim">&gt; {intro}</p>}
-  </header>
+<section id={id} data-panel class="py-8 sm:py-10" aria-labelledby={`${id}-titulo`}>
+  <h2 id={`${id}-titulo`} class="sr-only">{title}</h2>
   <slot />
 </section>

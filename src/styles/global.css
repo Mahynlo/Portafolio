@@ -155,17 +155,6 @@ body::after {
   50% { opacity: 0; }
 }
 
-/* Líneas de arranque que aparecen una tras otra (usa style="--i: n"). */
-.boot-line {
-  animation: boot-in 0.01s steps(1) both;
-  animation-delay: calc(var(--i, 0) * 220ms);
-}
-
-@keyframes boot-in {
-  from { visibility: hidden; }
-  to { visibility: visible; }
-}
-
 /* Capturas teñidas de fósforo; recuperan su color al pasar el ratón. */
 .crt-img {
   filter: grayscale(1) sepia(0.4) hue-rotate(70deg) saturate(2.2) brightness(0.8) contrast(1.15);
@@ -190,18 +179,8 @@ body::after {
   display: none;
 }
 
-.js .reveal {
-  opacity: 0;
-  transform: translateY(1rem);
-  transition: opacity 0.4s steps(4), transform 0.4s steps(4);
-}
-
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .nav-link.active {
+  border-color: var(--color-glow);
   color: var(--color-crt);
   background: var(--color-glow);
   text-shadow: none;
@@ -262,10 +241,5 @@ dialog.project-detail-dialog[open]::backdrop {
   *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .js .reveal {
-    opacity: 1;
-    transform: none;
   }
 }

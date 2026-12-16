@@ -11,28 +11,31 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<Section id={id} title={title} intro="Canal abierto. Elige una frecuencia para transmitir.">
-  <ul class="pixel-box max-w-2xl divide-y-2 divide-dashed divide-line">
-    {socials.map(s => {
-      const external = !s.href.startsWith('mailto:');
-      return (
-        <li>
-          <a
-            href={s.href}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-            class="group flex items-center gap-3 px-4 py-3 text-xl hover:bg-glow hover:text-crt hover:[text-shadow:none]"
-          >
-            <Icon name={s.icon} size={18} class="shrink-0 text-glow group-hover:text-crt" />
-            <span class="w-24 shrink-0 uppercase">{s.label}</span>
-            <span class="hidden flex-1 overflow-hidden whitespace-nowrap text-dim group-hover:text-crt sm:block" aria-hidden="true">
-              ........................................................................
-            </span>
-            <span class="min-w-0 truncate" title={s.handle}>{s.handle}</span>
-            <span class="shrink-0 text-glow group-hover:text-crt" aria-hidden="true">{external ? '↗' : '▸'}</span>
-          </a>
-        </li>
-      );
-    })}
-  </ul>
+<Section id={id} title={title}>
+  <div class="max-w-3xl">
+    <p class="mb-4 text-lg text-dim">&gt; Canal abierto. Elige una frecuencia para transmitir.</p>
+    <ul class="pixel-box divide-y-2 divide-dashed divide-line">
+      {socials.map(s => {
+        const external = !s.href.startsWith('mailto:');
+        return (
+          <li>
+            <a
+              href={s.href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              class="group flex items-center gap-3 px-4 py-3 text-xl hover:bg-glow hover:text-crt hover:[text-shadow:none]"
+            >
+              <Icon name={s.icon} size={18} class="shrink-0 text-glow group-hover:text-crt" />
+              <span class="w-24 shrink-0 uppercase">{s.label}</span>
+              <span class="hidden flex-1 overflow-hidden whitespace-nowrap text-dim group-hover:text-crt sm:block" aria-hidden="true">
+                ........................................................................
+              </span>
+              <span class="min-w-0 truncate" title={s.handle}>{s.handle}</span>
+              <span class="shrink-0 text-glow group-hover:text-crt" aria-hidden="true">{external ? '↗' : '▸'}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </Section>
