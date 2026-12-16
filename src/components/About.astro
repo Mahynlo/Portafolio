@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile.js';
+import { withBase } from '../utils/url.js';
 import Section from './Section.astro';
 
 interface Props {
@@ -8,10 +9,37 @@ interface Props {
 }
 
 const { id, title } = Astro.props;
+const photoSrc = profile.photo ? withBase(profile.photo) : null;
 ---
 
 <Section id={id} title={title}>
-  <div class="pixel-box max-w-3xl space-y-4 p-5 text-xl leading-snug sm:p-6">
-    {profile.about.map(paragraph => <p>{paragraph}</p>)}
+  <div class="grid max-w-3xl items-start gap-6 sm:grid-cols-[180px_minmax(0,1fr)]">
+    <!-- Foto de la ficha: teñida de fósforo, recupera su color al pasar el ratón. -->
+    <figure class="group w-44 sm:w-full">
+      <div class="pixel-box relative aspect-[3/4] overflow-hidden bg-crt">
+        {photoSrc ? (
+          <img
+            src={photoSrc}
+            alt={`Foto de ${profile.name}`}
+            class="crt-img h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div class="flex h-full flex-col items-center justify-center gap-3 p-3 text-center select-none">
+            <svg viewBox="0 0 12 12" class="w-16 text-line" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="currentColor" d="M4 1h4v1h1v4H8v1H4V6H3V2h1zM2 8h8v1h1v3H1V9h1z" />
+            </svg>
+            <p class="font-pixel text-[9px] text-alert">SIN FOTO</p>
+          </div>
+        )}
+        <div class="screen-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      </div>
+      <figcaption class="mt-2 text-base text-dim uppercase">&gt; {profile.name}</figcaption>
+    </figure>
+
+    <div class="pixel-box space-y-4 p-5 text-xl leading-snug sm:p-6">
+      {profile.about.map(paragraph => <p>{paragraph}</p>)}
+    </div>
   </div>
 </Section>

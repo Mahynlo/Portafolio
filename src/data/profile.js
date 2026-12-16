@@ -6,6 +6,9 @@ export const profile = {
   email: 'tu-correo@ejemplo.com',
   github: 'https://github.com/Mahynlo',
   linkedin: 'https://www.linkedin.com/in/malcom-navarro-614734232/',
+  // Foto de la pestaña "Acerca de mí". Guárdala en public/images/ y pon aquí la ruta
+  // (ej. 'images/foto.jpg'). Déjalo en '' para mostrar el recuadro de "SIN FOTO".
+  photo: '',
   // Pestaña "Acerca de mí". Cada elemento es un párrafo; mantenlo breve.
   about: [
     'Egresado de Ciencias de la Computación especializado en ingeniería de software: aplicaciones de escritorio robustas, APIs distribuidas y plataformas web de alto rendimiento. Enfoque riguroso en optimización algorítmica, arquitectura offline-first y código mantenible.'
