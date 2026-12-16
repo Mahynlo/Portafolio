@@ -1,4 +1,4 @@
-# Portafolio de Malcom Navarro
+# Portafolio
 
 Portafolio personal estático construido con **Astro 7**, **Tailwind CSS 4** y JavaScript nativo. Presenta los proyectos reales desarrollados durante mi carrera como egresado de Ciencias de la Computación.
 
