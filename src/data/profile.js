@@ -28,3 +28,12 @@ export const socials = [
   { label: 'LinkedIn', handle: 'Malcom Navarro', href: profile.linkedin, icon: 'linkedin' }
 ];
 
+// Stack de la pestaña "Acerca de mí", por categorías. Si una tecnología aparece en algún
+// proyecto, se puede pulsar para ver esos proyectos (el nombre debe coincidir con el de
+// `technologies` en projects.js).
+export const stack = {
+  'Lenguajes': ['C++', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'],
+  'Backend': ['Node.js', 'Express', 'SQLite', 'Drizzle ORM', 'Turso', 'Zod', 'JSON Web Tokens', 'Server-Sent Events', 'Socket.IO', 'Swagger / OpenAPI'],
+  'Escritorio y frontend': ['Electron', 'React', 'Next.js', 'Svelte', 'Vite', 'Tailwind CSS', 'HeroUI', 'Flet', 'pywebview', 'p5.js'],
+  'Sistemas, datos y herramientas': ['WebAssembly', 'PDFium', 'ONNX Runtime', 'OpenStreetMap', 'Leaflet', 'Arduino', 'Azure AD', 'Firebase', 'Nmap', 'Scapy', 'Playwright', 'GitHub Actions', 'CMake', 'Git', 'Linux', 'uv']
+};

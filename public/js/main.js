@@ -12,6 +12,8 @@
 
   let activeCategory = 'all';
   let searchQuery = '';
+  // true cuando el filtro viene del stack: compara el nombre exacto de la tecnología.
+  let exactTech = false;
 
   function updateProjectsView() {
     let visibleCount = 0;
@@ -19,7 +21,9 @@
 
     projectCards.forEach(card => {
       const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-      const matchesSearch = query === '' || (card.dataset.search || '').includes(query);
+      const matchesSearch = query === '' || (exactTech
+        ? (card.dataset.techs || '').split('|').includes(query)
+        : (card.dataset.search || '').includes(query));
       const isVisible = matchesCategory && matchesSearch;
       card.hidden = !isVisible;
       if (isVisible) visibleCount++;
@@ -45,6 +49,7 @@
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
+      exactTech = false;
       updateProjectsView();
     });
   }
@@ -53,6 +58,7 @@
     clearSearchBtn.addEventListener('click', () => {
       searchInput.value = '';
       searchQuery = '';
+      exactTech = false;
       searchInput.focus();
       updateProjectsView();
     });
@@ -62,10 +68,23 @@
     resetFiltersBtn.addEventListener('click', () => {
       setCategory('all');
       searchQuery = '';
+      exactTech = false;
       if (searchInput) searchInput.value = '';
       updateProjectsView();
     });
   }
+
+  // Tecnologías del stack: filtran los expedientes por esa tecnología
+  // (el cambio a la pestaña de expedientes lo hace el manejador de pestañas).
+  document.addEventListener('click', (e) => {
+    const techLink = e.target.closest('[data-tech]');
+    if (!techLink) return;
+    setCategory('all');
+    searchQuery = techLink.dataset.tech;
+    exactTech = true;
+    if (searchInput) searchInput.value = searchQuery;
+    updateProjectsView();
+  });
 
   // Modales de expediente
   document.addEventListener('click', (e) => {

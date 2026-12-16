@@ -1,5 +1,6 @@
 ---
-import { profile } from '../data/profile.js';
+import { profile, stack } from '../data/profile.js';
+import { projects } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
 import Section from './Section.astro';
 
@@ -10,6 +11,11 @@ interface Props {
 
 const { id, title } = Astro.props;
 const photoSrc = profile.photo ? withBase(profile.photo) : null;
+
+// Cuántos proyectos visibles usan cada tecnología (por nombre exacto, sin distinguir mayúsculas).
+const visibleProjects = projects.filter(p => !p.hidden);
+const usage = (tech: string) =>
+  visibleProjects.filter(p => p.technologies.some(t => t.toLowerCase() === tech.toLowerCase())).length;
 ---
 
 <Section id={id} title={title}>
@@ -42,4 +48,46 @@ const photoSrc = profile.photo ? withBase(profile.photo) : null;
       {profile.about.map(paragraph => <p>{paragraph}</p>)}
     </div>
   </div>
+
+  {stack && (
+    <div class="mt-10">
+      <h3 class="font-pixel mb-2 flex items-center gap-3 text-xs text-glow uppercase sm:text-sm">
+        <span class="text-amber" aria-hidden="true">■</span>
+        Stack
+      </h3>
+      <p class="mb-5 text-lg text-dim">&gt; Pulsa una tecnología para ver los expedientes donde aparece.</p>
+
+      <div class="grid gap-5 @2xl:grid-cols-2">
+        {Object.entries(stack).map(([category, items]) => (
+          <div class="pixel-box p-4">
+            <h4 class="mb-3 flex items-baseline justify-between gap-3 border-b-2 border-dashed border-line pb-2 text-lg text-amber uppercase">
+              {category}
+              <span class="text-base text-dim">{String(items.length).padStart(2, '0')}</span>
+            </h4>
+            <ul class="flex flex-wrap gap-x-2 gap-y-1.5 text-lg">
+              {items.map(tech => {
+                const count = usage(tech);
+                return (
+                  <li>
+                    {count > 0 ? (
+                      <a
+                        href="#proyectos"
+                        data-tech={tech}
+                        class="inline-block border-2 border-line px-1.5 leading-tight text-glow hover:border-glow hover:bg-glow hover:text-crt hover:[text-shadow:none]"
+                        title={`Ver ${count} expediente${count === 1 ? '' : 's'} con ${tech}`}
+                      >
+                        {tech} <span class="opacity-60">×{count}</span>
+                      </a>
+                    ) : (
+                      <span class="inline-block border-2 border-transparent px-1.5 leading-tight text-ink">{tech}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
 </Section>
