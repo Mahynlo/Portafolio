@@ -23,13 +23,13 @@ const navLinks = sections.map(({ id, label }) => ({ href: `#${id}`, label }));
 <Layout title={profile.meta.title} description={profile.meta.description} lang={profile.meta.lang}>
   <Header links={navLinks} />
   <!-- Ficha a la izquierda (fija en pantallas grandes) y pestañas a la derecha. -->
-  <main id="contenido" class="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-10">
+  <main id="contenido" class="mx-auto w-full max-w-7xl 2xl:max-w-[96rem] flex-1 px-4 sm:px-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-10">
     <Hero hasContact={sections.some(s => s.id === 'contacto')} />
-    <div class="min-w-0 pt-10 sm:pt-14">
-      <nav id="tabs" class="flex flex-wrap gap-2 border-b-2 border-line pb-3" aria-label="Secciones">
+    <div class="@container min-w-0 pt-10 sm:pt-14">
+      <nav id="tabs" class="grid grid-cols-3 gap-1.5 border-b-2 border-line pb-3 sm:flex sm:gap-2" aria-label="Secciones">
         {navLinks.map(link => (
-          <a href={link.href} class="nav-link font-pixel border-2 border-line px-3 py-2 text-[10px] text-dim uppercase hover:border-glow hover:text-glow sm:text-xs">
-            [{link.label}]
+          <a href={link.href} class="nav-link font-pixel flex items-center justify-center border-2 border-line px-1 py-2 text-center text-[8px] text-dim uppercase hover:border-glow hover:text-glow sm:px-3 sm:text-[10px] xl:text-xs">
+            <span class="hidden sm:inline">[</span>{link.label}<span class="hidden sm:inline">]</span>
           </a>
         ))}
       </nav>

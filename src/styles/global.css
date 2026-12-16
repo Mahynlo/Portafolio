@@ -46,7 +46,7 @@ body::after {
 }
 
 body::before {
-  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 4px);
   animation: crt-flicker 6s infinite steps(1);
 }
 
@@ -167,7 +167,7 @@ body::after {
 }
 
 .screen-lines {
-  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.35) 0 2px, transparent 2px 4px);
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.15) 0 1px, transparent 1px 4px);
 }
 
 /* Fila de filtros desplazable en móvil sin barra visible. */

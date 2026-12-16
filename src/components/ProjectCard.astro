@@ -76,10 +76,9 @@ const dossier = [
           height="375"
         />
       ) : (
-        <div class="flex h-full flex-col items-center justify-center gap-2 p-4 text-center select-none">
+        <div class="flex h-full flex-col items-center justify-center gap-2 px-4 pt-6 pb-10 text-center select-none">
           <p class="font-pixel text-[9px] text-alert">SIN IMAGEN</p>
-          <p class="text-lg text-dim">// ARCHIVO VISUAL NO DISPONIBLE</p>
-          <p class="font-pixel mt-2 text-xs text-glow">{project.title}</p>
+          <p class="font-pixel line-clamp-2 text-[10px] text-glow">{project.title}</p>
         </div>
       )}
       <div class="screen-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -140,9 +139,9 @@ const dossier = [
 
         <div class="overflow-y-auto p-5 sm:p-7">
           <div class="relative mb-6 border-b-2 border-dashed border-line pb-5">
-            <span class="stamp is-green absolute top-0 right-0">Desclasificado</span>
+            <span class="stamp is-green mb-4 sm:absolute sm:top-0 sm:right-0 sm:mb-0">Desclasificado</span>
             <p class="font-pixel mb-3 text-[9px] text-amber">EXPEDIENTE N.º {fileNo.slice(4)}</p>
-            <h2 id={`modal-${project.id}-title`} class="font-pixel pr-28 text-base text-glow uppercase sm:pr-36 sm:text-lg">
+            <h2 id={`modal-${project.id}-title`} class="font-pixel text-base text-glow uppercase sm:pr-36 sm:text-lg">
               {project.title}
             </h2>
             {project.tagline && <p class="mt-3 text-xl text-dim">{project.tagline}</p>}

@@ -17,13 +17,14 @@ const heroSocials = socials.filter(s => !s.href.startsWith('mailto:'));
   class="no-scrollbar pt-10 pr-2 pb-2 sm:pt-14 lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:self-start lg:overflow-y-auto lg:pb-8"
   aria-label="Ficha del sujeto"
 >
-  <div class="pixel-box p-5 sm:p-6">
+  <div class="pixel-box p-5 sm:p-6 md:grid md:grid-cols-[minmax(0,1fr)_14rem] md:items-center md:gap-8 lg:block">
+    <div>
     <p class="font-pixel mb-2 text-[10px] text-amber">SUJETO:</p>
     <h1 class="font-pixel mb-5 text-2xl break-words text-glow uppercase sm:text-3xl lg:text-xl">
       {profile.name}
     </h1>
 
-    <dl class="mb-6 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-lg leading-tight">
+    <dl class="mb-6 md:mb-0 lg:mb-6 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-lg leading-tight">
       <dt class="text-dim">ROL</dt>
       <dd>{profile.title}</dd>
       <dt class="text-dim">LUGAR</dt>
@@ -35,6 +36,7 @@ const heroSocials = socials.filter(s => !s.href.startsWith('mailto:'));
         </>
       )}
     </dl>
+    </div>
 
     <div class="flex flex-wrap gap-3">
       {hasContact && (

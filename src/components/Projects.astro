@@ -29,7 +29,7 @@ const categories = [
 <Section id={id} title={title}>
   <!-- Consola de búsqueda y filtros -->
   <div class="mb-8 space-y-3">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:justify-between">
       <div class="pixel-box flex w-full max-w-md items-center gap-2 px-3 py-1.5">
         <label for="project-search" class="shrink-0 text-glow">&gt; BUSCAR:</label>
         <input
@@ -45,7 +45,7 @@ const categories = [
         </button>
       </div>
 
-      <p class="text-lg text-dim">
+      <p class="shrink-0 text-lg text-dim">
         MOSTRANDO <span id="visible-projects-count" class="text-glow">{visibleProjects.length}</span>/{visibleProjects.length} EXPEDIENTES
       </p>
     </div>
@@ -66,7 +66,7 @@ const categories = [
     )}
   </div>
 
-  <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3" id="projects-grid" aria-live="polite">
+  <div class="grid gap-x-5 gap-y-8 @lg:grid-cols-2 @3xl:grid-cols-3" id="projects-grid" aria-live="polite">
     {visibleProjects.map((project, i) => (
       <ProjectCard project={project} index={i + 1} />
     ))}
