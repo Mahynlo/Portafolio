@@ -1,26 +1,9 @@
 ---
-import { profile, socials } from '../data/profile.js';
-import Icon from './Icon.astro';
+import { profile } from '../data/profile.js';
 ---
 
-<footer class="mt-auto border-t border-slate-200 bg-slate-50 py-8 dark:border-slate-800 dark:bg-slate-950">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-    <p class="text-center text-sm text-slate-500 sm:text-left dark:text-slate-400">
-      © {new Date().getFullYear()} {profile.name}. Hecho con Astro y Tailwind CSS.
-    </p>
-    <div class="flex gap-1">
-      {socials.map(s => (
-        <a
-          href={s.href}
-          target={s.href.startsWith('mailto:') ? undefined : '_blank'}
-          rel={s.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-          class="rounded-md p-2 text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400"
-          aria-label={s.label}
-          title={s.label}
-        >
-          <Icon name={s.icon} />
-        </a>
-      ))}
-    </div>
-  </div>
+<footer class="mt-auto border-t-2 border-line py-6">
+  <p class="mx-auto max-w-6xl px-4 text-center text-lg text-dim sm:px-6">
+    © {new Date().getFullYear()} {profile.name.toUpperCase()} // FIN DEL ARCHIVO<span class="blink">_</span>
+  </p>
 </footer>

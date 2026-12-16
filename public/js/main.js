@@ -1,39 +1,7 @@
 (function () {
   'use strict';
 
-  // Menú móvil
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  if (menuToggle && mobileMenu) {
-    const setMenuOpen = (open) => {
-      mobileMenu.classList.toggle('hidden', !open);
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    };
-
-    menuToggle.addEventListener('click', () => {
-      setMenuOpen(mobileMenu.classList.contains('hidden'));
-    });
-
-    // Cerrar menú al hacer clic en un enlace, con Escape o al pasar a escritorio
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMenuOpen(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-        setMenuOpen(false);
-        menuToggle.focus();
-      }
-    });
-
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
-      if (e.matches) setMenuOpen(false);
-    });
-  }
-
-  // Filtros y búsqueda de proyectos combinados
+  // Filtros y búsqueda de expedientes combinados
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
   const searchInput = document.getElementById('project-search');
@@ -50,36 +18,26 @@
     const query = searchQuery.trim().toLowerCase();
 
     projectCards.forEach(card => {
-      const category = card.dataset.category;
-      const searchData = (card.dataset.search || '').toLowerCase();
-
-      const matchesCategory = activeCategory === 'all' || category === activeCategory;
-      const matchesSearch = query === '' || searchData.includes(query);
-
+      const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const matchesSearch = query === '' || (card.dataset.search || '').includes(query);
       const isVisible = matchesCategory && matchesSearch;
-      card.classList.toggle('hidden', !isVisible);
+      card.hidden = !isVisible;
       if (isVisible) visibleCount++;
     });
 
-    if (counterSpan) {
-      counterSpan.textContent = String(visibleCount);
-    }
+    if (counterSpan) counterSpan.textContent = String(visibleCount);
+    if (emptyState) emptyState.hidden = visibleCount > 0;
+    if (clearSearchBtn) clearSearchBtn.hidden = query === '';
+  }
 
-    if (emptyState) {
-      emptyState.classList.toggle('hidden', visibleCount > 0);
-      emptyState.classList.toggle('flex', visibleCount === 0);
-    }
-
-    if (clearSearchBtn) {
-      clearSearchBtn.classList.toggle('hidden', query === '');
-      clearSearchBtn.classList.toggle('flex', query !== '');
-    }
+  function setCategory(value) {
+    activeCategory = value;
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === value)));
   }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.filter || 'all';
-      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      setCategory(btn.dataset.filter || 'all');
       updateProjectsView();
     });
   });
@@ -91,36 +49,30 @@
     });
   }
 
-  if (clearSearchBtn) {
+  if (clearSearchBtn && searchInput) {
     clearSearchBtn.addEventListener('click', () => {
-      if (searchInput) {
-        searchInput.value = '';
-        searchQuery = '';
-        searchInput.focus();
-        updateProjectsView();
-      }
+      searchInput.value = '';
+      searchQuery = '';
+      searchInput.focus();
+      updateProjectsView();
     });
   }
 
   if (resetFiltersBtn) {
     resetFiltersBtn.addEventListener('click', () => {
-      activeCategory = 'all';
+      setCategory('all');
       searchQuery = '';
       if (searchInput) searchInput.value = '';
-      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
       updateProjectsView();
     });
   }
 
-  // Modales de detalles de proyectos
+  // Modales de expediente
   document.addEventListener('click', (e) => {
     const openBtn = e.target.closest('[data-open-modal]');
     if (openBtn) {
-      const modalId = openBtn.dataset.openModal;
-      const dialog = document.getElementById(modalId);
-      if (dialog && typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      }
+      const dialog = document.getElementById(openBtn.dataset.openModal);
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
       return;
     }
 
@@ -131,43 +83,21 @@
       return;
     }
 
-    // Cerrar al hacer clic en el backdrop fuera del contenido del dialog
+    // Cerrar al hacer clic en el fondo, fuera del contenido del dialog
     if (e.target.tagName === 'DIALOG' && e.target.classList.contains('project-detail-dialog')) {
       const rect = e.target.getBoundingClientRect();
-      const isInDialog = (
-        rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
-        rect.left <= e.clientX && e.clientX <= rect.left + rect.width
-      );
-      if (!isInDialog) {
-        e.target.close();
-      }
+      const inside =
+        rect.top <= e.clientY && e.clientY <= rect.bottom &&
+        rect.left <= e.clientX && e.clientX <= rect.right;
+      if (!inside) e.target.close();
     }
   });
 
-  // Tema claro/oscuro
-  const themeToggle = document.getElementById('theme-toggle');
-
-  function applyTheme(theme) {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (e) {
-      // Sin almacenamiento disponible: el tema se aplica solo en esta visita.
-    }
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.contains('dark');
-      applyTheme(isDark ? 'light' : 'dark');
-    });
-  }
-
-  // Revelar elementos al hacer scroll
+  // Revelar secciones al hacer scroll
   const revealElements = document.querySelectorAll('.reveal');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealElements.forEach(el => el.classList.add('is-visible'));
   } else {
     const revealObserver = new IntersectionObserver((entries) => {
@@ -182,40 +112,9 @@
     revealElements.forEach(el => revealObserver.observe(el));
   }
 
-  // Efecto sutil de brillo que sigue al ratón en el hero
-  const hero = document.getElementById('inicio');
-  const cursorGlow = document.getElementById('cursor-glow');
-  const isPointerCoarse = window.matchMedia('(pointer: coarse)').matches;
-
-  if (hero && cursorGlow && !prefersReducedMotion && !isPointerCoarse) {
-    function moveGlow(x, y) {
-      const rect = hero.getBoundingClientRect();
-      const glowX = x - rect.left - cursorGlow.offsetWidth / 2;
-      const glowY = y - rect.top - cursorGlow.offsetHeight / 2;
-      cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px)`;
-    }
-
-    hero.addEventListener('mousemove', (e) => {
-      cursorGlow.style.opacity = '0.15';
-      moveGlow(e.clientX, e.clientY);
-    });
-
-    hero.addEventListener('mouseleave', () => {
-      cursorGlow.style.opacity = '0';
-    });
-  }
-
-  // Resaltar enlace del navbar según la sección visible
-  const sections = document.querySelectorAll('section[id]');
+  // Resaltar el enlace del menú según la sección visible
+  const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('a.nav-link');
-
-  function setActiveNav(id) {
-    navLinks.forEach(link => {
-      const isActive = link.getAttribute('href') === `#${id}`;
-      link.classList.toggle('active', isActive);
-      link.setAttribute('aria-current', isActive ? 'page' : 'false');
-    });
-  }
 
   function updateActiveOnScroll() {
     const header = document.querySelector('header');
@@ -223,13 +122,20 @@
     let currentId = '';
 
     sections.forEach(section => {
-      const top = section.getBoundingClientRect().top;
-      if (top <= offset) {
-        currentId = section.id;
-      }
+      if (section.getBoundingClientRect().top <= offset) currentId = section.id;
     });
 
-    setActiveNav(currentId || 'inicio');
+    // Al llegar al final de la página, marca la última sección.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && sections.length) {
+      currentId = sections[sections.length - 1].id;
+    }
+
+    navLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === `#${currentId}`;
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   }
 
   if (sections.length && navLinks.length) {
@@ -242,7 +148,7 @@
         });
         ticking = true;
       }
-    });
+    }, { passive: true });
     updateActiveOnScroll();
   }
 })();

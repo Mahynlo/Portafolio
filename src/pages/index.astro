@@ -3,8 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
-import About from '../components/About.astro';
-import Tech from '../components/Tech.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile.js';
@@ -12,22 +10,19 @@ import { profile } from '../data/profile.js';
 // Orden de la página y del menú. Para quitar una sección, borra (o comenta) su línea;
 // para reordenar, mueve la línea. El menú de navegación se genera a partir de esta lista.
 const sections = [
-  { id: 'sobre-mi', label: 'Sobre mí', component: About },
-  { id: 'proyectos', label: 'Proyectos', component: Projects },
-  { id: 'tecnologias', label: 'Tecnologías', component: Tech },
+  { id: 'proyectos', label: 'Expedientes', component: Projects },
   { id: 'contacto', label: 'Contacto', component: Contact }
 ];
 
-const navLinks = [{ id: 'inicio', label: 'Inicio' }, ...sections].map(({ id, label }) => ({ href: `#${id}`, label }));
+const navLinks = sections.map(({ id, label }) => ({ href: `#${id}`, label }));
 ---
 
 <Layout title={profile.meta.title} description={profile.meta.description} lang={profile.meta.lang}>
   <Header links={navLinks} />
-  <main id="contenido">
-    <Hero hasProjects={sections.some(s => s.id === 'proyectos')} hasContact={sections.some(s => s.id === 'contacto')} />
-    {/* Las secciones alternan fondo (banda / liso) automáticamente según su posición. */}
-    {sections.map(({ id, label, component: Component }, i) => (
-      <Component id={id} title={label} variant={i % 2 === 0 ? 'band' : 'plain'} />
+  <main id="contenido" class="flex-1">
+    <Hero hasProjects={sections.some(s => s.id === 'proyectos')} />
+    {sections.map(({ id, label, component: Component }) => (
+      <Component id={id} title={label} />
     ))}
   </main>
   <Footer />

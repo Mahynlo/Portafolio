@@ -1,11 +1,184 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* ============================================================================
+   Tema: expediente clasificado en una pantalla CRT antigua.
+   Paleta de fósforo verde, acentos ámbar (etiquetas) y rojo (sellos).
+   ============================================================================ */
+@theme {
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-term: "VT323", ui-monospace, monospace;
+
+  --color-crt: #050906;
+  --color-panel: #0b140e;
+  --color-line: #1f3a28;
+  --color-ink: #b6f2c6;
+  --color-dim: #6c9b79;
+  --color-glow: #4dff88;
+  --color-amber: #ffb63b;
+  --color-alert: #ff5a4e;
+}
 
 html {
   scroll-behavior: smooth;
-  /* Evita que el header fijo (h-16) tape los títulos al navegar por anclas. */
-  scroll-padding-top: 5rem;
+  /* Evita que el header fijo tape los títulos al navegar por anclas. */
+  scroll-padding-top: 4.5rem;
+  background: var(--color-crt);
+}
+
+body {
+  font-family: var(--font-term);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+  background: radial-gradient(ellipse at 50% 0%, #0d2215 0%, var(--color-crt) 65%) fixed;
+  text-shadow: 0 0 2px rgb(77 255 136 / 0.35);
+  -webkit-font-smoothing: none;
+}
+
+/* Líneas de escaneo y viñeta del monitor, por encima de todo y sin capturar clics. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+body::before {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 3px);
+  animation: crt-flicker 6s infinite steps(1);
+}
+
+body::after {
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.65) 100%);
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* Recuadro con borde grueso y sombra de bloque, como una ventana de 8 bits. */
+.pixel-box {
+  border: 2px solid var(--color-line);
+  background: var(--color-panel);
+  box-shadow: 6px 6px 0 #000;
+}
+
+/* Botón pixel: se invierte al pasar el ratón. */
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-glow);
+  padding: 0.55rem 0.8rem;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-glow);
+  background: transparent;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+  transition: none;
+}
+
+.btn-pixel:hover {
+  background: var(--color-glow);
+  color: var(--color-crt);
+  text-shadow: none;
+}
+
+.btn-pixel:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btn-pixel.is-solid {
+  background: var(--color-glow);
+  color: var(--color-crt);
+  text-shadow: none;
+}
+
+.btn-pixel.is-solid:hover {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+}
+
+.btn-pixel.is-muted {
+  border-color: var(--color-line);
+  color: var(--color-dim);
+}
+
+.btn-pixel.is-muted:hover {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-crt);
+}
+
+/* Sello de tinta torcido. */
+.stamp {
+  display: inline-block;
+  border: 3px double currentColor;
+  padding: 0.3rem 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-alert);
+  text-shadow: none;
+  transform: rotate(-6deg);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+.stamp.is-green {
+  color: var(--color-glow);
+}
+
+/* Cursor parpadeante. */
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Líneas de arranque que aparecen una tras otra (usa style="--i: n"). */
+.boot-line {
+  animation: boot-in 0.01s steps(1) both;
+  animation-delay: calc(var(--i, 0) * 220ms);
+}
+
+@keyframes boot-in {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+/* Capturas teñidas de fósforo; recuperan su color al pasar el ratón. */
+.crt-img {
+  filter: grayscale(1) sepia(0.4) hue-rotate(70deg) saturate(2.2) brightness(0.8) contrast(1.15);
+  image-rendering: pixelated;
+}
+
+.group:hover .crt-img,
+.group:focus-within .crt-img {
+  filter: none;
+}
+
+.screen-lines {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.35) 0 2px, transparent 2px 4px);
 }
 
 /* Fila de filtros desplazable en móvil sin barra visible. */
@@ -17,27 +190,10 @@ html {
   display: none;
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
-  background-image: radial-gradient(circle, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
-  background-size: 1.5rem 1.5rem;
-}
-
-.dark body {
-  background-image: radial-gradient(circle, rgba(52, 211, 153, 0.12) 1px, transparent 1px);
-}
-
-h1,
-h2,
-h3,
-.font-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-}
-
 .js .reveal {
   opacity: 0;
-  transform: translateY(1.5rem);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(1rem);
+  transition: opacity 0.4s steps(4), transform 0.4s steps(4);
 }
 
 .js .reveal.is-visible {
@@ -46,11 +202,54 @@ h3,
 }
 
 .nav-link.active {
-  @apply font-semibold text-emerald-700;
+  color: var(--color-crt);
+  background: var(--color-glow);
+  text-shadow: none;
 }
 
-.dark .nav-link.active {
-  @apply text-emerald-400;
+::selection {
+  background: var(--color-glow);
+  color: var(--color-crt);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--color-amber);
+  outline-offset: 3px;
+}
+
+/* Modal de expediente: aparece con un pequeño "encendido" de pantalla. */
+dialog.project-detail-dialog {
+  opacity: 0;
+  transform: scaleY(0.02);
+  transition: opacity 0.2s steps(3), transform 0.2s steps(3), overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+dialog.project-detail-dialog[open] {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+@starting-style {
+  dialog.project-detail-dialog[open] {
+    opacity: 0;
+    transform: scaleY(0.02);
+  }
+}
+
+dialog.project-detail-dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+  opacity: 0;
+  transition: opacity 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+dialog.project-detail-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.project-detail-dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -61,57 +260,12 @@ h3,
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 
   .js .reveal {
     opacity: 1;
     transform: none;
-  }
-}
-
-::selection {
-  @apply bg-emerald-600/20 text-emerald-900 dark:bg-emerald-400/20 dark:text-emerald-100;
-}
-
-:focus-visible {
-  @apply outline-2 outline-offset-2 outline-emerald-600;
-}
-
-/* Animaciones suaves para el modal nativo de detalles */
-dialog.project-detail-dialog {
-  opacity: 0;
-  transform: scale(0.96) translateY(10px);
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.25s allow-discrete, display 0.25s allow-discrete;
-}
-
-dialog.project-detail-dialog[open] {
-  opacity: 1;
-  transform: scale(1) translateY(0);
-}
-
-@starting-style {
-  dialog.project-detail-dialog[open] {
-    opacity: 0;
-    transform: scale(0.96) translateY(10px);
-  }
-}
-
-dialog.project-detail-dialog::backdrop {
-  background: rgba(2, 6, 23, 0.65);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.25s allow-discrete, display 0.25s allow-discrete;
-}
-
-dialog.project-detail-dialog[open]::backdrop {
-  opacity: 1;
-}
-
-@starting-style {
-  dialog.project-detail-dialog[open]::backdrop {
-    opacity: 0;
   }
 }

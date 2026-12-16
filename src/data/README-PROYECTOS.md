@@ -40,7 +40,7 @@ Al inicio del archivo encontrarás la plantilla lista para copiar. Pégala al pr
 
 - Guarda tu captura en: `public/images/projects/nombre-de-tu-captura.png`
 - En el campo `image`, coloca el nombre exacto del archivo (por ejemplo, `'mi-captura.png'`).
-- **¿No tienes imagen todavía?** No hay problema: deja `image: ''` y el portafolio generará de forma automática una cubierta visual elegante con gradiente y tipografía técnica.
+- **¿No tienes imagen todavía?** No hay problema: deja `image: ''` y el portafolio mostrará automáticamente una ficha de "SIN IMAGEN" con el nombre del proyecto.
 
 ---
 

@@ -7,7 +7,7 @@
  * 2. Completa los campos con la información de tu proyecto.
  * 3. (Opcional) Guarda la imagen en `public/images/projects/tu-imagen.png`.
  *    - Si no tienes imagen aún, déjalo como `image: ''` y el portafolio generará
- *      automáticamente un banner visual elegante con gradiente y tipografía técnica.
+ *      automáticamente una ficha de "SIN IMAGEN" con el nombre del proyecto.
  * 4. ¡Listo! Los filtros de categorías, el buscador y las tarjetas se actualizan solos.
  *
  * PLANTILLA PARA COPIAR:
@@ -28,7 +28,7 @@
  *   technologies: ['Tecnología 1', 'Tecnología 2', 'Tecnología 3'],
  *   github: 'https://github.com/Mahynlo/tu-repo', // null o enlace
  *   demo: null, // null o enlace desplegado
- *   image: 'tu-imagen.png', // archivo en public/images/projects/ o '' para banner generado
+ *   image: 'tu-imagen.png', // archivo en public/images/projects/ o '' para ficha sin imagen
  *   featured: false, // true para que aparezca primero con badge destacado
  *   badge: 'Offline-First' // Opcional: texto para insignia personalizada
  * },

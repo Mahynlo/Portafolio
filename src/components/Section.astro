@@ -4,30 +4,19 @@ interface Props {
   id: string;
   title: string;
   intro?: string;
-  /** 'band' pinta un fondo de color a todo lo ancho para alternar secciones. */
-  variant?: 'plain' | 'band';
 }
 
-const { id, title, intro, variant = 'plain' } = Astro.props;
+const { id, title, intro } = Astro.props;
 ---
 
-<section
-  id={id}
-  class:list={[
-    'reveal py-12 sm:py-16',
-    variant === 'band' && 'border-y border-slate-200 bg-white/70 dark:border-slate-800 dark:bg-slate-900/40'
-  ]}
-  aria-labelledby={`${id}-titulo`}
->
+<section id={id} class="reveal py-10 sm:py-14" aria-labelledby={`${id}-titulo`}>
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <header class="mb-6 sm:mb-8">
-      <h2 id={`${id}-titulo`} class="break-words text-2xl font-bold text-slate-900 sm:text-3xl dark:text-slate-100">
-        <span class="text-emerald-600 dark:text-emerald-400" aria-hidden="true">#</span>
+    <header class="mb-6 border-b-2 border-dashed border-line pb-4">
+      <h2 id={`${id}-titulo`} class="font-pixel flex items-center gap-3 text-sm break-words text-glow uppercase sm:text-lg">
+        <span class="text-amber" aria-hidden="true">■</span>
         {title}
       </h2>
-      {intro && (
-        <p class="mt-3 max-w-3xl break-words text-sm text-slate-600 sm:text-base dark:text-slate-400">{intro}</p>
-      )}
+      {intro && <p class="mt-2 text-lg text-dim">&gt; {intro}</p>}
     </header>
     <slot />
   </div>
