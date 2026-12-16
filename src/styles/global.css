@@ -79,3 +79,39 @@ h3,
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-emerald-600;
 }
+
+/* Animaciones suaves para el modal nativo de detalles */
+dialog.project-detail-dialog {
+  opacity: 0;
+  transform: scale(0.96) translateY(10px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+dialog.project-detail-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  dialog.project-detail-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+}
+
+dialog.project-detail-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+dialog.project-detail-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.project-detail-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}

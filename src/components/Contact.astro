@@ -16,7 +16,7 @@ const { id, title, variant } = Astro.props;
   id={id}
   title={title}
   variant={variant}
-  intro="¿Tienes un proyecto, una idea o simplemente quieres conversar? Puedes contactarme por aquí."
+  intro="¿Tienes una propuesta técnica, una oportunidad laboral o te interesa colaborar en un proyecto? Puedes contactarme a través de cualquiera de estos canales."
 >
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {socials.map(s => {
@@ -26,15 +26,24 @@ const { id, title, variant } = Astro.props;
           href={s.href}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
-          class="group flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+          class="group flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs transition-all hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
         >
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-900/30 dark:text-emerald-300" aria-hidden="true">
-            <Icon name={s.icon} size={22} />
-          </span>
-          <div class="min-w-0">
-            <p class="text-sm text-slate-500 dark:text-slate-400">{s.label}</p>
-            <p class="truncate font-medium text-slate-900 dark:text-slate-100" title={s.handle}>{s.handle}</p>
+          <div class="flex min-w-0 items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-950/60 dark:text-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950" aria-hidden="true">
+              <Icon name={s.icon} size={22} />
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">{s.label}</p>
+              <p class="truncate font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors dark:text-slate-100 dark:group-hover:text-emerald-400" title={s.handle}>
+                {s.handle}
+              </p>
+            </div>
           </div>
+          {external && (
+            <span class="text-slate-400 transition group-hover:text-emerald-600 group-hover:translate-x-0.5 dark:text-slate-600 dark:group-hover:text-emerald-400">
+              <Icon name="external" size={16} />
+            </span>
+          )}
         </a>
       );
     })}

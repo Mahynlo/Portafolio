@@ -33,22 +33,115 @@
     });
   }
 
-  // Filtros de proyectos
+  // Filtros y búsqueda de proyectos combinados
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
+  const searchInput = document.getElementById('project-search');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  const emptyState = document.getElementById('projects-empty-state');
+  const counterSpan = document.getElementById('visible-projects-count');
+  const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+  let activeCategory = 'all';
+  let searchQuery = '';
+
+  function updateProjectsView() {
+    let visibleCount = 0;
+    const query = searchQuery.trim().toLowerCase();
+
+    projectCards.forEach(card => {
+      const category = card.dataset.category;
+      const searchData = (card.dataset.search || '').toLowerCase();
+
+      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesSearch = query === '' || searchData.includes(query);
+
+      const isVisible = matchesCategory && matchesSearch;
+      card.classList.toggle('hidden', !isVisible);
+      if (isVisible) visibleCount++;
+    });
+
+    if (counterSpan) {
+      counterSpan.textContent = String(visibleCount);
+    }
+
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+      emptyState.classList.toggle('flex', visibleCount === 0);
+    }
+
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle('hidden', query === '');
+      clearSearchBtn.classList.toggle('flex', query !== '');
+    }
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-
+      activeCategory = btn.dataset.filter || 'all';
       filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-
-      projectCards.forEach(card => {
-        const category = card.dataset.category;
-        const matches = filter === 'all' || category === filter;
-        card.classList.toggle('hidden', !matches);
-      });
+      updateProjectsView();
     });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      updateProjectsView();
+    });
+  }
+
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchQuery = '';
+        searchInput.focus();
+        updateProjectsView();
+      }
+    });
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
+      updateProjectsView();
+    });
+  }
+
+  // Modales de detalles de proyectos
+  document.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-open-modal]');
+    if (openBtn) {
+      const modalId = openBtn.dataset.openModal;
+      const dialog = document.getElementById(modalId);
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+      return;
+    }
+
+    const closeBtn = e.target.closest('[data-close-modal]');
+    if (closeBtn) {
+      const dialog = closeBtn.closest('dialog');
+      if (dialog) dialog.close();
+      return;
+    }
+
+    // Cerrar al hacer clic en el backdrop fuera del contenido del dialog
+    if (e.target.tagName === 'DIALOG' && e.target.classList.contains('project-detail-dialog')) {
+      const rect = e.target.getBoundingClientRect();
+      const isInDialog = (
+        rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+      );
+      if (!isInDialog) {
+        e.target.close();
+      }
+    }
   });
 
   // Tema claro/oscuro
