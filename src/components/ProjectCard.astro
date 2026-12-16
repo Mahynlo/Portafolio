@@ -3,7 +3,7 @@ import { withBase } from '../utils/url.js';
 import Icon from './Icon.astro';
 
 export interface Props {
-  /** Número de expediente que se muestra en la pestaña de la carpeta (1, 2, 3...). */
+  /** Número de proyecto que se muestra en la pestaña de la carpeta (1, 2, 3...). */
   index: number;
   project: {
     id: string;
@@ -25,7 +25,8 @@ export interface Props {
 }
 
 const { project, index } = Astro.props;
-const fileNo = `EXP-${String(index).padStart(3, '0')}`;
+const number = String(index).padStart(3, '0');
+const fileNo = `PROY-${number}`;
 const solutionText = project.solution || project.contribution;
 const hasTechnicalDetails = Boolean(project.problem || solutionText || (project.highlights && project.highlights.length > 0));
 const hasImage = Boolean(project.image && project.image.trim() !== '');
@@ -64,7 +65,7 @@ const dossier = [
   </div>
 
   <div class="pixel-box flex flex-1 flex-col transition-colors group-hover:border-glow/60">
-    <!-- Fotografía del expediente -->
+    <!-- Captura del proyecto -->
     <div class="relative aspect-[16/10] overflow-hidden border-b-2 border-line bg-crt">
       {hasImage ? (
         <img
@@ -90,7 +91,7 @@ const dossier = [
       )}
     </div>
 
-    <!-- Datos del expediente -->
+    <!-- Datos del proyecto -->
     <div class="flex flex-1 flex-col p-4">
       <h3 class="font-pixel text-xs text-glow uppercase">{project.title}</h3>
       <p class="mt-2 line-clamp-3 text-lg leading-tight">{project.tagline || project.description}</p>
@@ -122,7 +123,7 @@ const dossier = [
     </div>
   </div>
 
-  <!-- Expediente completo -->
+  <!-- Detalle completo del proyecto -->
   {hasTechnicalDetails && (
     <dialog
       id={`modal-${project.id}`}
@@ -133,7 +134,7 @@ const dossier = [
         <!-- Barra de título de la ventana -->
         <div class="flex items-center justify-between gap-3 bg-glow px-3 py-1.5 text-crt [text-shadow:none]">
           <p class="font-pixel truncate text-[9px]">{fileNo}.TXT — {project.category}</p>
-          <button type="button" data-close-modal class="font-pixel cursor-pointer px-1 text-[10px] hover:bg-crt hover:text-glow" aria-label="Cerrar expediente" title="Cerrar (Esc)">
+          <button type="button" data-close-modal class="font-pixel cursor-pointer px-1 text-[10px] hover:bg-crt hover:text-glow" aria-label="Cerrar proyecto" title="Cerrar (Esc)">
             [X]
           </button>
         </div>
@@ -141,7 +142,7 @@ const dossier = [
         <div class="overflow-y-auto p-5 sm:p-7">
           <div class="relative mb-6 border-b-2 border-dashed border-line pb-5">
             <span class="stamp is-green mb-4 sm:absolute sm:top-0 sm:right-0 sm:mb-0">Desclasificado</span>
-            <p class="font-pixel mb-3 text-[9px] text-amber">EXPEDIENTE N.º {fileNo.slice(4)}</p>
+            <p class="font-pixel mb-3 text-[9px] text-amber">PROYECTO N.º {number}</p>
             <h2 id={`modal-${project.id}-title`} class="font-pixel text-base text-glow uppercase sm:pr-36 sm:text-lg">
               {project.title}
             </h2>

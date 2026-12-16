@@ -227,7 +227,7 @@ body::after {
   }
 }
 
-/* Modal de expediente: aparece con un pequeño "encendido" de pantalla. */
+/* Modal de detalle de proyecto: aparece con un pequeño "encendido" de pantalla. */
 dialog.project-detail-dialog {
   opacity: 0;
   transform: scaleY(0.02);

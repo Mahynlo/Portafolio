@@ -46,12 +46,12 @@ const categories = [
       </div>
 
       <p class="shrink-0 text-lg text-dim">
-        MOSTRANDO <span id="visible-projects-count" class="text-glow">{visibleProjects.length}</span>/{visibleProjects.length} EXPEDIENTES
+        MOSTRANDO <span id="visible-projects-count" class="text-glow">{visibleProjects.length}</span>/{visibleProjects.length} PROYECTOS
       </p>
     </div>
 
     {categories.length > 2 && (
-      <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Filtrar expedientes por categoría">
+      <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Filtrar proyectos por categoría">
         {categories.map(category => (
           <button
             type="button"
@@ -75,7 +75,7 @@ const categories = [
   <!-- Estado vacío -->
   <div id="projects-empty-state" hidden class="pixel-box mx-auto my-8 max-w-md p-6 text-center">
     <p class="font-pixel mb-3 text-xs text-alert">ERROR 404</p>
-    <p class="text-xl">NINGÚN EXPEDIENTE COINCIDE CON LA BÚSQUEDA.</p>
+    <p class="text-xl">NINGÚN PROYECTO COINCIDE CON LA BÚSQUEDA.</p>
     <button type="button" id="reset-filters-btn" class="btn-pixel mt-5">Reiniciar filtros</button>
   </div>
 </Section>

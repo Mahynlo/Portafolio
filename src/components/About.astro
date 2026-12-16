@@ -55,7 +55,7 @@ const usage = (tech: string) =>
         <span class="text-amber" aria-hidden="true">■</span>
         Stack
       </h3>
-      <p class="mb-5 text-lg text-dim">&gt; Pulsa una tecnología para ver los expedientes donde aparece.</p>
+      <p class="mb-5 text-lg text-dim">&gt; Pulsa una tecnología para ver los proyectos donde aparece.</p>
 
       <div class="grid gap-5 @2xl:grid-cols-2">
         {Object.entries(stack).map(([category, items]) => (
@@ -74,7 +74,7 @@ const usage = (tech: string) =>
                         href="#proyectos"
                         data-tech={tech}
                         class="inline-block border-2 border-line px-1.5 leading-tight text-glow hover:border-glow hover:bg-glow hover:text-crt hover:[text-shadow:none]"
-                        title={`Ver ${count} expediente${count === 1 ? '' : 's'} con ${tech}`}
+                        title={`Ver ${count} proyecto${count === 1 ? '' : 's'} con ${tech}`}
                       >
                         {tech} <span class="opacity-60">×{count}</span>
                       </a>

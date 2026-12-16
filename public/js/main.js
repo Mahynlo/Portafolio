@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // Filtros y búsqueda de expedientes combinados
+  // Filtros y búsqueda de proyectos combinados
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
   const searchInput = document.getElementById('project-search');
@@ -74,8 +74,8 @@
     });
   }
 
-  // Tecnologías del stack: filtran los expedientes por esa tecnología
-  // (el cambio a la pestaña de expedientes lo hace el manejador de pestañas).
+  // Tecnologías del stack: filtran los proyectos por esa tecnología
+  // (el cambio a la pestaña de proyectos lo hace el manejador de pestañas).
   document.addEventListener('click', (e) => {
     const techLink = e.target.closest('[data-tech]');
     if (!techLink) return;
@@ -86,7 +86,7 @@
     updateProjectsView();
   });
 
-  // Modales de expediente
+  // Modales de detalle de proyecto
   document.addEventListener('click', (e) => {
     const openBtn = e.target.closest('[data-open-modal]');
     if (openBtn) {
@@ -112,7 +112,7 @@
     }
   });
 
-  // Pestañas de la columna derecha (Expedientes / Contacto).
+  // Pestañas de la columna derecha (Proyectos / Acerca de mí / Contacto).
   // Cualquier enlace a "#id" de un panel cambia de pestaña en lugar de saltar.
   const panels = Array.from(document.querySelectorAll('[data-panel]'));
   const navLinks = document.querySelectorAll('a.nav-link');
