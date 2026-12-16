@@ -60,20 +60,20 @@ export const projects = [
     featured: true,
     badge: 'Offline-First',
     title: 'AGUA-VP',
-    tagline: 'Sistema de escritorio para administración y facturación integral de comités de agua potable.',
+    tagline: 'App de escritorio para comités de agua potable: padrón, lecturas por rutas, facturación, cobros y reportes.',
     category: 'Escritorio',
     description:
-      'Solución integral para digitalizar la gestión comunitaria de agua potable: padrón de clientes, lectura de medidores, esquemas tarifarios, emisión de recibos y reportería financiera.',
+      'Aplicación de escritorio para Windows que digitaliza la operación de comités y organismos locales de agua potable: clientes, medidores, captura de lecturas por rutas, tarifas por rangos de consumo, facturación, pagos, convenios y reportes. Va en la versión 1.3.0 estable.',
     problem:
-      'Los comités locales operaban con registros manuales en papel y libretas, propiciando extravío de información contable, cobros inconsistentes y retrasos de días en la entrega de recibos a la comunidad.',
+      'Los comités locales llevaban el padrón, las lecturas y los cobros en papel, con errores en los cálculos, pérdida de información y recibos que tardaban días. Además operan en zonas donde la conexión a internet no es confiable.',
     solution:
-      'Diseñé e implementé una aplicación de escritorio moderna con Electron y React respaldada por una base de datos local SQLite. El sistema funciona sin requerir conexión a internet y automatiza todo el flujo administrativo en pocos clics.',
+      'Construí una app con Electron y React que trabaja siempre contra una base SQLite local, con un servidor Express embebido donde vive la lógica de negocio. Genera recibos y reportes en PDF, organiza las rutas de lectura sobre un mapa sin conexión y, de forma opcional, mantiene una copia en la nube (Turso) que se actualiza sola.',
     highlights: [
-      'Arquitectura 100% offline-first con SQLite embebido para garantizar cero pérdida de datos en zonas rurales.',
-      'Módulo de facturación automatizado que calcula cobros por consumo y genera recibos PDF listos para imprimir.',
-      'Control de auditoría con historial cronológico de lecturas, pagos y balances deudores en tiempo real.'
+      'Funciona sin internet: toda la operación diaria se hace contra la base local, con respaldos automáticos y restauración que se puede deshacer.',
+      'Copia en la nube opcional y en un solo sentido: sube solo los cambios cada 15 minutos, se verifica a diario y nunca sobrescribe datos si detecta algo raro.',
+      'Rutas de lectura sobre mapa sin conexión con Leaflet y el motor RutaCraftOSM; pruebas automatizadas por módulo con Playwright.'
     ],
-    technologies: ['Electron', 'React', 'Vite', 'Tailwind CSS', 'Flowbite', 'SQLite', 'Node.js'],
+    technologies: ['Electron', 'React', 'Vite', 'Tailwind CSS', 'HeroUI', 'SQLite', 'Express', 'Leaflet', 'pdfmake', 'Playwright', 'Turso'],
     image: 'agua-vp.jpg',
     github: 'https://github.com/Mahynlo/AGUA-VP',
     demo: null
@@ -81,32 +81,22 @@ export const projects = [
   {
     id: 'api-aguavp',
     featured: true,
-    badge: 'Real-Time Sync',
+    badge: 'Embebida',
     title: 'API de AguaVP',
-    tagline: 'Backend RESTful distribuido con eventos en tiempo real, replicación Turso y documentación OpenAPI.',
+    tagline: 'API REST empaquetada como módulo npm que corre dentro de la app de escritorio AguaVP.',
     category: 'Backend',
     description:
-      'Servicio backend para la sincronización multi-sucursal y remota del ecosistema AguaVP, con control estricto de roles, WebSockets y respaldo en la nube.',
+      'Servidor REST con toda la lógica del sistema de agua potable: clientes, medidores, rutas, tarifas, lecturas, facturación, pagos, deudores y convenios. Se distribuye como paquete npm (@aguavp/api-server) que la app de Electron arranca de forma local, y también puede ejecutarse sola para desarrollo.',
     problem:
-      'La aplicación de escritorio requería comunicarse de manera segura con plataformas móviles y paneles de supervisión remota sin comprometer la integridad ni la privacidad de los registros fiscales.',
+      'Las reglas de negocio (tarifas, facturación, convenios, cortes) necesitaban vivir en un solo lugar, probado y versionado, separado de la interfaz, sin obligar al usuario a instalar ni mantener un servidor.',
     solution:
-      'Construí una API REST modular en Node.js y Express con autenticación robusta mediante JWT y control de acceso basado en roles (RBAC). Incorpora WebSockets y Server-Sent Events (SSE) para notificaciones instantáneas y persistencia con Drizzle ORM sobre SQLite con réplica en Turso.',
+      'Diseñé una API con Express 5 y SQLite (better-sqlite3 + Drizzle ORM) que se publica como paquete y aplica sus migraciones al arrancar. Valida con Zod, autentica con JWT, notifica cambios por Server-Sent Events y documenta cada endpoint con OpenAPI/Swagger.',
     highlights: [
-      'Canales en tiempo real vía WebSockets y SSE para reflejar pagos y cortes de servicio al instante.',
-      'Documentación interactiva exhaustiva bajo el estándar OpenAPI / Swagger para consumo ágil de clientes.',
-      'Capa de persistencia desacoplada con Drizzle ORM y estrategia de respaldo distribuido en Turso.'
+      'Se integra como dependencia: Electron la inicia con una sola llamada y ella crea la base, migra el esquema y prepara el usuario administrador.',
+      'Espejo opcional en Turso Cloud en un solo sentido, con detección de cambios y protecciones para no sobrescribir la copia.',
+      'Pruebas con node:test: unitarias, de sincronización y HTTP contra la app real; API versionada (/api/v2).'
     ],
-    technologies: [
-      'Node.js',
-      'Express',
-      'SQLite',
-      'Drizzle ORM',
-      'Turso',
-      'Socket.IO',
-      'Server-Sent Events',
-      'JSON Web Tokens',
-      'Swagger'
-    ],
+    technologies: ['Node.js', 'Express', 'SQLite', 'Drizzle ORM', 'Zod', 'JSON Web Tokens', 'Server-Sent Events', 'Swagger / OpenAPI', 'Turso'],
     image: 'api-aguavp.png',
     github: 'https://github.com/Mahynlo/Api-AguaVp',
     demo: null
@@ -114,22 +104,22 @@ export const projects = [
   {
     id: 'pdf-manager',
     featured: true,
-    badge: 'Privacidad Total',
-    title: 'PDF Manager',
-    tagline: 'Suite de escritorio para manipulación segura, OCR local con IA y anonimización de documentos.',
+    badge: 'Todo en local',
+    title: 'Extraer PDFs',
+    tagline: 'Suite para ver, anotar, rellenar, censurar y manipular PDF en Windows, con OCR. Todo se procesa en tu equipo.',
     category: 'Escritorio',
     description:
-      'Herramienta de alto rendimiento en Python diseñada para visualizar, procesar por lotes, proteger con cifrado y redactar información confidencial en documentos PDF sin depender de la nube.',
+      'Aplicación de escritorio para Windows (antes "PDF Manager") que reúne en una sola ventana un visor con anotaciones, sellos y firmas, formularios, OCR, censura de datos personales, combinar y extraer páginas, contraseñas y un asistente de IA en pruebas.',
     problem:
-      'Subir documentos con datos personales o sensibles a convertidores online gratuitos vulnera la privacidad y normativas de datos; las alternativas de escritorio privativas suelen ser costosas o lentas.',
+      'Para trabajar con PDF que tienen datos personales, la gente termina subiéndolos a convertidores en línea, lo que expone información sensible, o pagando editores comerciales caros.',
     solution:
-      'Desarrollé una suite de escritorio basada en Flet y PyMuPDF, integrada con modelos locales ONNX Runtime y OpenCV. Permite reconocimiento óptico de caracteres (OCR), censura permanente de datos sensibles (PII), cifrado con contraseña y manipulación de páginas.',
+      'La versión 0.2 usa una interfaz en Svelte dentro de una ventana de escritorio (pywebview + WebView2) con el backend en Python, y un solo motor de PDF: PDFium. El OCR corre con modelos de PaddleOCR sobre ONNX Runtime, sin servicios externos.',
     highlights: [
-      'Procesamiento 100% en local: los documentos nunca abandonan el dispositivo del usuario, garantizando total privacidad.',
-      'Detección y anonimización de texto con soporte de visión artificial mediante OpenCV y ONNX Runtime.',
-      'Operaciones avanzadas de documentos: compresión, división, unión, extracción de tablas y metadatos.'
+      'Censura que borra el contenido de verdad: frases, expresiones regulares y patrones como correos, teléfonos, RFC o CURP, revisando cada marca antes de aplicar.',
+      'Formularios completos: rellenar, crear campos con sus propiedades y exportar o importar los datos en JSON.',
+      'Asistente de IA opcional (Gemini, OpenAI u Ollama local) para resumir el documento y detectar datos sensibles.'
     ],
-    technologies: ['Python', 'Flet', 'PyMuPDF', 'ONNX Runtime', 'OpenCV'],
+    technologies: ['Python', 'Svelte', 'TypeScript', 'pywebview', 'PDFium', 'ONNX Runtime', 'PaddleOCR', 'uv', 'Inno Setup'],
     image: 'pdf-manager.png',
     github: 'https://github.com/Mahynlo/pdf_manager',
     demo: null
@@ -137,89 +127,89 @@ export const projects = [
   {
     id: 'lcchub',
     featured: true,
-    badge: 'Colaborativo',
+    badge: 'Servicio Social',
     title: 'LCC Hub',
-    tagline: 'Plataforma comunitaria universitaria con autenticación institucional y mapa curricular interactivo.',
+    tagline: 'Portal para estudiantes de Ciencias de la Computación de la UNISON, con acceso institucional y mapa curricular interactivo.',
     category: 'Web',
     description:
-      'Punto de encuentro digital para estudiantes y egresados de Ciencias de la Computación de la Universidad de Sonora, integrando oportunidades profesionales, directorio y mapa de ruta académica.',
+      'Portal web desarrollado como proyecto de Servicio Social (2024) para la Licenciatura en Ciencias de la Computación de la Universidad de Sonora. Concentra eventos, videos de egresados, oportunidades de proyectos y un portal de alumnos con su avance académico. Está en línea en lcc-hub.unison.mx.',
     problem:
-      'La comunidad universitaria carecía de un espacio centralizado para enterarse de eventos académicos, conectar con egresados en la industria y planificar visualmente la trayectoria de materias.',
+      'La información del programa estaba dispersa y los estudiantes no tenían una forma clara de seguir su trayectoria: qué materias llevan aprobadas, cuáles siguen y cómo están seriadas.',
     solution:
-      'Colaboré en el desarrollo frontend con Next.js, React y TypeScript, integrando autenticación federada con Azure Active Directory (Azure AD), almacenamiento reactivo en Firebase y un visualizador gráfico del plan de estudios con requisitos.',
+      'Colaboré en el frontend con Next.js, React y TypeScript. El contenido público se administra desde un CMS; el portal de alumnos usa inicio de sesión institucional con Azure AD (MSAL) y datos académicos en Firebase Firestore.',
     highlights: [
-      'Inicio de sesión institucional federado mediante Azure Active Directory para validar a miembros activos.',
-      'Visualizador interactivo de avance curricular para simulación de trayectorias académicas y materias seriadas.',
-      'Secciones comunitarias: bolsa de vacantes, galería de proyectos destacados y directorio de exalumnos.'
+      'Mapa interactivo de la seriación de materias (React Flow) que marca las aprobadas, reprobadas y por cursar.',
+      'Portal de alumnos con acceso institucional mediante Azure AD: progreso, materias aprobadas y créditos.',
+      'Secciones de eventos con calendario, "SoyLCC" con videos de egresados y una bolsa de proyectos y prácticas.'
     ],
-    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Azure AD'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Azure AD (MSAL)', 'Firebase', 'React Flow'],
     image: 'lcchub.jpg',
     github: 'https://github.com/Mahynlo/lcchub-dev',
-    demo: null
+    demo: 'https://lcc-hub.unison.mx/home'
   },
   {
     id: 'rutacraft-osm',
     featured: false,
-    badge: 'High Performance',
+    badge: 'WebAssembly',
     title: 'RutaCraftOSM',
-    tagline: 'Motor de cálculo de rutas offline en C++17 indexado con KD-Trees y empaquetado para Node.js.',
+    tagline: 'Librería para calcular rutas de varias paradas por calles reales, sin internet y sin servidor de ruteo.',
     category: 'Geoespacial & C++',
     description:
-      'Motor de navegación y enrutamiento geoespacial de alta velocidad que procesa topologías de OpenStreetMap en entornos completamente desconectados de internet.',
+      'Librería ligera que calcula rutas de múltiples puntos dentro de una zona (un municipio o una ciudad) usando calles de OpenStreetMap, sin instalar servidores como OSRM o Valhalla. El motor está en C++20 y se compila como ejecutable nativo y como WebAssembly; se distribuye como paquete npm.',
     problem:
-      'El cálculo de rutas suele depender de servicios en la nube costosos, con latencias elevadas e inviables en aplicaciones de escritorio de misión crítica o áreas sin conectividad.',
+      'AguaVP necesitaba generar las rutas de lectura de medidores en zonas rurales sin conexión, y montar un servidor de ruteo completo era excesivo para una app de escritorio.',
     solution:
-      'Construí una solución híbrida: pipeline de descarga y refinamiento de grafos viales en Python con OSMnx, motor central ultra-optimizado en C++17 con indexación espacial KD-Tree y algoritmo A*, y wrapper en TypeScript/npm para su consumo en Node.js y Electron.',
+      'Escribí un motor en C++20 con KD-Tree para ubicar cada parada en el grafo y A* sobre arreglos contiguos ordenados por la curva de Hilbert. Un paquete en TypeScript genera el grafo de cualquier zona desde OpenStreetMap y envuelve el motor para Node, Electron y el navegador.',
     highlights: [
-      'Indexación espacial 2D mediante KD-Tree para resolución de nodos más cercanos en microsegundos.',
-      'Algoritmo A* altamente optimizado sobre grafos dirigidos con pesos de velocidad y tipo de vía.',
-      'Diseño modular con empaquetado npm para integración directa con aplicaciones frontend y de escritorio.'
+      'Menos de 1 ms por ruta con el motor persistente; el módulo WebAssembly pesa 317 KB y da exactamente las mismas respuestas que el nativo.',
+      'Reordena las paradas para recorrer menos distancia (63% a 74% menos en las pruebas) y da instrucciones en español calle por calle.',
+      'Binarios para Windows, Linux y macOS compilados y probados en GitHub Actions, con demo en el navegador.'
     ],
-    technologies: ['C++17', 'Python', 'TypeScript', 'OSMnx', 'uv', 'Electron', 'Node.js'],
+    technologies: ['C++20', 'WebAssembly', 'TypeScript', 'Node.js', 'OpenStreetMap', 'CMake', 'GitHub Actions'],
     github: 'https://github.com/Mahynlo/RutaCraftOSM',
-    demo: null
+    demo: 'https://mahynlo.github.io/RutaCraftOSM/demo.html'
   },
   {
     id: 'agente-ciberseguridad',
     featured: false,
     badge: 'Seguridad Defensiva',
     title: 'Agente de Ciberseguridad (CLI)',
-    tagline: 'Asistente de terminal interactivo para diagnóstico de redes, auditoría guiada y análisis de logs.',
+    tagline: 'Agente de IA en terminal que ejecuta herramientas de seguridad y explica los resultados en lenguaje simple.',
     category: 'Ciberseguridad',
     description:
-      'Herramienta CLI inteligente que guía al auditor en tareas de reconocimiento, análisis de paquetes de red y detección de vectores de riesgo con mecanismos de salvaguarda.',
+      'Sistema de ciberseguridad basado en CAI (Cybersecurity AI) que permite pedirle a un agente de IA tareas como escanear la red, capturar tráfico o revisar logs, y recibir la interpretación de los resultados en palabras claras. Proyecto en equipo para la materia de Tópicos de IA.',
     problem:
-      'Correr herramientas de red manuales (Nmap, Scapy) requiere memorizar docenas de banderas complejas, interpretar salidas densas y extremar precauciones para no disparar alertas o acciones invasivas indeseadas.',
+      'Herramientas como Nmap o Scapy requieren conocer muchas opciones e interpretar salidas técnicas densas, y un comando mal elegido puede ser invasivo.',
     solution:
-      'Participé en el desarrollo de un asistente CLI en Python estructurado con CAI framework. Orquesta utilidades de escaneo, solicita confirmaciones explícitas antes de ejecutar acciones de red, parsea resultados y ofrece explicaciones comprensibles.',
+      'Participé en el desarrollo de un agente en Python sobre el framework CAI, conectado a un modelo de lenguaje (Gemini u OpenAI), con más de 8 herramientas propias. Antes de cualquier acción sensible pide confirmación explícita y deja todo registrado.',
     highlights: [
-      'Guardrails de seguridad interactivos: confirmación explícita previa a cualquier escaneo activo de puertos.',
-      'Módulo de diagnóstico integral: inspección de paquetes con Scapy, escaneo Nmap, consultas DNS y WHOIS.',
-      'Persistencia de sesiones de auditoría y reportes estructurados para documentación técnica.'
+      'Confirmación obligatoria antes de ejecutar comandos sensibles como escaneos activos.',
+      'Herramientas integradas: escaneo con Nmap, captura de tráfico con Scapy, consultas WHOIS y DNS y análisis de logs del sistema.',
+      'Sesiones persistentes que se pueden buscar y reanudar, y registro de todas las acciones en JSON.'
     ],
-    technologies: ['Python', 'Linux', 'Nmap', 'Scapy', 'uv'],
+    technologies: ['Python', 'CAI Framework', 'Gemini / OpenAI', 'Nmap', 'Scapy', 'Linux', 'uv'],
     github: 'https://github.com/El-du-ia/Proyecto-topicos-ia',
     demo: null
   },
   {
     id: 'seminario-redes',
     featured: false,
-    badge: 'IoT & Telemetría',
-    title: 'Prototipo Seminario de Redes',
-    tagline: 'Sistema de telemetría IoT con Arduino, streaming Socket.IO y visualización interactiva en p5.js.',
+    badge: 'IoT',
+    title: 'Monitoreo de sensores IoT',
+    tagline: 'Estación de sensores con Arduino que transmite por radiofrecuencia a un panel web en tiempo real.',
     category: 'IoT & Redes',
     description:
-      'Plataforma de captura y visualización de señales electrónicas en tiempo real, uniendo hardware físico con una interfaz web dinámica para análisis de laboratorio.',
+      'Proyecto final del Seminario de Redes: un Arduino emisor lee temperatura, humedad, luz y humedad del suelo y envía los datos por radiofrecuencia a un Arduino receptor, que los pasa a un servidor en Node.js para mostrarlos y guardarlos.',
     problem:
-      'El monitoreo de señales analógicas de circuitos requería instrumentos físicos costosos en laboratorio y no permitía transmitir ni almacenar las series temporales para análisis remoto.',
+      'Se necesitaba monitorear las condiciones de un lugar a distancia, sin cables entre los sensores y la computadora, y enterarse a tiempo cuando un valor se saliera de rango.',
     solution:
-      'Implementé un pipeline completo: microcontrolador Arduino recolectando muestras, servidor en Node.js/Express leyendo el puerto serie y transmitiendo vía WebSockets (Socket.IO), almacenamiento local en SQLite y dashboard interactivo en p5.js.',
+      'El emisor usa un DHT11, una fotorresistencia y un sensor de suelo, y transmite en binario con un módulo RF (VirtualWire). El receptor entrega las lecturas por puerto serie a un servidor Express, que las guarda en SQLite y las envía con Socket.IO a un panel con gráficas en p5.js.',
     highlights: [
-      'Transmisión de telemetría bidireccional continua con latencia imperceptible.',
-      'Visualizador dinámico basado en p5.js para trazado de ondas y estados de circuitos en el navegador.',
-      'Registro histórico de pruebas en base de datos SQLite para su posterior cotejo y análisis.'
+      'Transmisión inalámbrica por radiofrecuencia entre dos Arduino, con aviso local por LED y zumbador cuando falla una lectura.',
+      'Panel web con una gráfica en vivo por sensor, historial de lecturas y vista de configuración.',
+      'Alertas por correo electrónico (Resend) e historial de alertas.'
     ],
-    technologies: ['JavaScript', 'Node.js', 'Express', 'Socket.IO', 'SQLite', 'p5.js', 'Arduino'],
+    technologies: ['Arduino', 'C++', 'Node.js', 'Express', 'Socket.IO', 'SQLite', 'p5.js', 'Resend'],
     image: 'seminario-redes.png',
     github: 'https://github.com/Mahynlo/Prototipo_Seminario_de_Redes',
     demo: null
@@ -227,22 +217,22 @@ export const projects = [
   {
     id: 'torres-de-hanoi',
     featured: false,
-    badge: 'Algoritmos',
+    badge: 'Juego',
     title: 'Torres de Hanoi',
-    tagline: 'Simulador algorítmico interactivo en C++ con resolución recursiva óptima y visualización en terminal.',
+    tagline: 'Juego de consola en C++ del clásico rompecabezas, con gráficos ASCII a color y control con el teclado.',
     category: 'Algoritmos & Consola',
     description:
-      'Implementación del puzzle clásico de las Torres de Hanoi en C++ moderno, orientado a la demostración interactiva de conceptos de recursividad, estructuras de datos y complejidad computacional.',
+      'Versión jugable en la consola de Windows del rompecabezas de las Torres de Hanoi, hecha en C++ como proyecto de materia. Incluye menú, instrucciones y créditos.',
     problem:
-      'Comprender la recursividad matemática y la gestión de pilas de datos en memoria resulta abstracto sin una herramienta interactiva paso a paso.',
+      'El objetivo del proyecto era llevar un problema clásico de recursividad a una aplicación de consola interactiva y bien organizada.',
     solution:
-      'Programé un juego de consola modular en C++ con verificación estricta de reglas lógicas, modo de resolución automática paso a paso que ejecuta el árbol recursivo de complejidad O(2^n) y representación gráfica en la consola.',
+      'Programé el juego en C++ separado en módulos (motor del juego, interfaz, arte y utilerías). Las torres y los discos se dibujan con caracteres y colores usando la API de consola de Windows, y se juega con las flechas o con WASD.',
     highlights: [
-      'Estructura de datos basada en pilas (LIFO) para garantizar la integridad física de los discos.',
-      'Motor de resolución óptima que ilustra paso a paso la secuencia mínima de movimientos.',
-      'Menú interactivo con selector dinámico de discos, temporizador y cálculo de puntuación.'
+      'Partidas de 3 a 8 discos; más discos, más dificultad.',
+      'Valida las reglas en cada movimiento: un disco a la vez y nunca uno grande sobre uno pequeño.',
+      'Cuenta los movimientos y reta a resolverlo en el menor número posible.'
     ],
-    technologies: ['C++'],
+    technologies: ['C++', 'Windows Console API', 'Code::Blocks'],
     image: 'torres-de-hanoi.png',
     github: 'https://github.com/Mahynlo/Torres-De-Hanoi',
     demo: null
