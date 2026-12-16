@@ -196,6 +196,37 @@ body::after {
   outline-offset: 3px;
 }
 
+/* Cambio de pestaña: el panel se "dibuja" de arriba abajo como un CRT y destella al final. */
+.tab-enter {
+  animation: tab-in 0.32s linear both;
+}
+
+@keyframes tab-in {
+  0% {
+    opacity: 0.4;
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(1.8);
+    animation-timing-function: steps(6, end);
+  }
+  65% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1.8);
+  }
+  75% {
+    opacity: 0.7;
+    filter: brightness(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+}
+
 /* Modal de expediente: aparece con un pequeño "encendido" de pantalla. */
 dialog.project-detail-dialog {
   opacity: 0;

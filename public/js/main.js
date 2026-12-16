@@ -100,11 +100,22 @@
   const tabsBar = document.getElementById('tabs');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  panels.forEach(p => p.addEventListener('animationend', () => p.classList.remove('tab-enter')));
+
   function showTab(id, scroll) {
     if (!panels.length) return;
     if (!panels.some(p => p.id === id)) id = panels[0].id;
 
+    const current = panels.find(p => !p.hidden && panels.some(q => q.hidden));
     panels.forEach(p => { p.hidden = p.id !== id; });
+
+    // Transición al cambiar de pestaña (no en la carga inicial ni al repetir la misma).
+    const next = document.getElementById(id);
+    if (current && current !== next && !prefersReducedMotion) {
+      next.classList.remove('tab-enter');
+      void next.offsetWidth; // reinicia la animación si se cambia rápido
+      next.classList.add('tab-enter');
+    }
     navLinks.forEach(link => {
       const isActive = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('active', isActive);
