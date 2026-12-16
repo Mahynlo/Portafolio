@@ -4,10 +4,10 @@ import { projects } from '../data/projects.js';
 import Icon from './Icon.astro';
 
 interface Props {
-  hasProjects?: boolean;
+  hasContact?: boolean;
 }
 
-const { hasProjects = true } = Astro.props;
+const { hasContact = true } = Astro.props;
 
 const fileCount = projects.filter(p => !p.hidden).length;
 const year = new Date().getFullYear();
@@ -16,33 +16,38 @@ const year = new Date().getFullYear();
 const heroSocials = socials.filter(s => !s.href.startsWith('mailto:'));
 
 const bootLines = [
-  `SISTEMA DE ARCHIVO v${year}.1 ............ OK`,
-  'VERIFICANDO CREDENCIALES ............... OK',
-  `EXPEDIENTES ENCONTRADOS ................ ${String(fileCount).padStart(3, '0')}`
+  `SISTEMA v${year}.1 ..... OK`,
+  'CREDENCIALES ...... OK',
+  `EXPEDIENTES ....... ${String(fileCount).padStart(3, '0')}`
 ];
 ---
 
-<section id="inicio" class="mx-auto w-full max-w-6xl px-4 pt-10 pb-6 sm:px-6 sm:pt-14">
-  <div class="pixel-box relative overflow-hidden p-5 sm:p-8">
-    <span class="stamp mb-5 sm:absolute sm:top-8 sm:right-8 sm:mb-0" aria-hidden="true">Clasificado</span>
-
-    <div class="mb-6 text-base text-dim sm:text-lg" aria-hidden="true">
+<aside
+  id="inicio"
+  class="no-scrollbar pt-10 pr-2 pb-2 sm:pt-14 lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:self-start lg:overflow-y-auto lg:pb-8"
+  aria-label="Ficha del sujeto"
+>
+  <div class="pixel-box p-5 sm:p-6">
+    <div class="mb-5 text-base text-dim sm:text-lg lg:text-base" aria-hidden="true">
       {bootLines.map((line, i) => (
         <p class="boot-line truncate" style={`--i: ${i}`}>&gt; {line}</p>
       ))}
       <p class="boot-line" style={`--i: ${bootLines.length}`}>&gt; ACCESO CONCEDIDO<span class="blink">█</span></p>
     </div>
 
-    <p class="font-pixel mb-2 text-[10px] text-amber">SUJETO:</p>
-    <h1 class="font-pixel mb-6 text-2xl break-words text-glow uppercase sm:text-4xl">
+    <div class="mb-2 flex items-center justify-between gap-3">
+      <p class="font-pixel text-[10px] text-amber">SUJETO:</p>
+      <span class="stamp" aria-hidden="true">Clasificado</span>
+    </div>
+    <h1 class="font-pixel mb-5 text-2xl break-words text-glow uppercase sm:text-3xl lg:text-xl">
       {profile.name}
     </h1>
 
-    <dl class="mb-7 grid gap-x-6 gap-y-1 text-lg sm:grid-cols-[auto_1fr] sm:text-xl">
+    <dl class="mb-6 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-lg leading-tight">
       <dt class="text-dim">ROL</dt>
-      <dd class="mb-2 sm:mb-0">{profile.title}</dd>
-      <dt class="text-dim">UBICACIÓN</dt>
-      <dd class="mb-2 sm:mb-0">{profile.location}</dd>
+      <dd>{profile.title}</dd>
+      <dt class="text-dim">LUGAR</dt>
+      <dd>{profile.location}</dd>
       {profile.status && (
         <>
           <dt class="text-dim">ESTADO</dt>
@@ -52,18 +57,18 @@ const bootLines = [
     </dl>
 
     <div class="flex flex-wrap gap-3">
-      {hasProjects && (
-        <a href="#proyectos" class="btn-pixel is-solid">
-          Abrir expedientes
-          <Icon name="arrow" size={14} />
+      {hasContact && (
+        <a href="#contacto" class="btn-pixel is-solid w-full">
+          <Icon name="mail" size={14} />
+          Contacto
         </a>
       )}
       {heroSocials.map(s => (
-        <a href={s.href} target="_blank" rel="noopener noreferrer" class="btn-pixel">
+        <a href={s.href} target="_blank" rel="noopener noreferrer" class="btn-pixel flex-1">
           <Icon name={s.icon} size={14} />
           {s.label}
         </a>
       ))}
     </div>
   </div>
-</section>
+</aside>

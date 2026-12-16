@@ -7,7 +7,7 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile.js';
 
-// Orden de la página y del menú. Para quitar una sección, borra (o comenta) su línea;
+// Orden de la columna derecha y del menú. Para quitar una sección, borra (o comenta) su línea;
 // para reordenar, mueve la línea. El menú de navegación se genera a partir de esta lista.
 const sections = [
   { id: 'proyectos', label: 'Expedientes', component: Projects },
@@ -19,11 +19,14 @@ const navLinks = sections.map(({ id, label }) => ({ href: `#${id}`, label }));
 
 <Layout title={profile.meta.title} description={profile.meta.description} lang={profile.meta.lang}>
   <Header links={navLinks} />
-  <main id="contenido" class="flex-1">
-    <Hero hasProjects={sections.some(s => s.id === 'proyectos')} />
-    {sections.map(({ id, label, component: Component }) => (
-      <Component id={id} title={label} />
-    ))}
+  <!-- Ficha a la izquierda (fija en pantallas grandes) y expedientes a la derecha. -->
+  <main id="contenido" class="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-10">
+    <Hero hasContact={sections.some(s => s.id === 'contacto')} />
+    <div class="min-w-0">
+      {sections.map(({ id, label, component: Component }) => (
+        <Component id={id} title={label} />
+      ))}
+    </div>
   </main>
   <Footer />
 </Layout>

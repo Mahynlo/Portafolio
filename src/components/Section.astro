@@ -1,5 +1,6 @@
 ---
-// Envoltorio común de secciones: mismo espaciado, ancho y estilo de título en todo el sitio.
+// Envoltorio común de secciones: mismo espaciado y estilo de título en todo el sitio.
+// El ancho lo da la columna de la página (src/pages/index.astro).
 interface Props {
   id: string;
   title: string;
@@ -10,14 +11,12 @@ const { id, title, intro } = Astro.props;
 ---
 
 <section id={id} class="reveal py-10 sm:py-14" aria-labelledby={`${id}-titulo`}>
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <header class="mb-6 border-b-2 border-dashed border-line pb-4">
-      <h2 id={`${id}-titulo`} class="font-pixel flex items-center gap-3 text-sm break-words text-glow uppercase sm:text-lg">
-        <span class="text-amber" aria-hidden="true">■</span>
-        {title}
-      </h2>
-      {intro && <p class="mt-2 text-lg text-dim">&gt; {intro}</p>}
-    </header>
-    <slot />
-  </div>
+  <header class="mb-6 border-b-2 border-dashed border-line pb-4">
+    <h2 id={`${id}-titulo`} class="font-pixel flex items-center gap-3 text-sm break-words text-glow uppercase sm:text-lg">
+      <span class="text-amber" aria-hidden="true">■</span>
+      {title}
+    </h2>
+    {intro && <p class="mt-2 text-lg text-dim">&gt; {intro}</p>}
+  </header>
+  <slot />
 </section>
